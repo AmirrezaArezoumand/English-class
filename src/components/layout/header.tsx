@@ -8,7 +8,8 @@ import { mainNav } from "@/config/site";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
-export function Header() {
+export function Header({ signedIn }: { signedIn: boolean }) {
+  const account = signedIn ? { href: "/panel", label: "پنل من" } : { href: "/login", label: "ورود / ثبت‌نام" };
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -34,9 +35,9 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className="btn btn-secondary hidden text-sm sm:inline-flex">
+          <Link href={account.href} className="btn btn-secondary hidden text-sm sm:inline-flex">
             <User aria-hidden className="size-4" />
-            ورود / ثبت‌نام
+            {account.label}
           </Link>
           <button type="button" className="icon-button lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label="منو" onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
@@ -47,8 +48,8 @@ export function Header() {
         <ul className="container-page py-2">
           {links}
           <li className="sm:hidden">
-            <Link href="/login" onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
-              ورود / ثبت‌نام
+            <Link href={account.href} onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
+              {account.label}
             </Link>
           </li>
         </ul>

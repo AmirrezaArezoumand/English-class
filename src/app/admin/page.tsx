@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { LogoutButton } from "@/components/layout/logout-button";
+import { requireRole } from "@/features/auth/session";
+import { toPersianNumber } from "@/lib/format";
+import { getDb } from "@/lib/db";
+
+export const metadata: Metadata = { title: "پنل ادمین" };
+
+export default async function AdminPage() {
+  await requireRole("ADMIN");
+  const users = await getDb().user.count();
+  return (
+    <div className="container-page space-y-6 py-12">
+      <h1 className="text-2xl font-extrabold">پنل ادمین</h1>
+      <p className="text-muted">تعداد کاربران: {toPersianNumber(users)}</p>
+      <LogoutButton />
+    </div>
+  );
+}
