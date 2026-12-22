@@ -6,19 +6,34 @@
 
 ## وضعیت
 
-فاز ۱ (سیستم طراحی و صفحه‌ی اصلی) — منتظر تأیید. محتوای دوره‌ها نمونه است.
+فاز ۲ (پایگاه داده و ورود پیامکی) — منتظر تأیید. محتوای دوره‌ها نمونه است.
 
 ## اجرا
 
-پیش‌نیاز: Node.js 24 (حداقل 22.18).
+پیش‌نیاز: Node.js 24 (حداقل 22.18) و PostgreSQL 16 (نصب‌شده، یا با Docker).
 
 ```bash
+cp .env.example .env      # در ویندوز: copy .env.example .env
+# مقدار AUTH_SECRET را در .env پر کنید (دستور ساختش همان‌جا نوشته شده)
+docker compose up -d      # اگر PostgreSQL نصب ندارید
 npm ci
-npm run dev        # http://localhost:3000
-npm test
-npm run typecheck
-npm run build && npm start
+npm run db:migrate
+npm run dev               # http://localhost:3000
 ```
+
+**ورود:** سرویس پیامک واقعی هنوز وصل نیست. کد در همان ترمینال `npm run dev` چاپ می‌شود.
+به همین دلیل در حالت production (`npm start`) ارسال کد عمداً خطا می‌دهد.
+
+**ادمین:** یک‌بار وارد سایت شوید و بعد:
+
+```bash
+npm run make-admin -- 09121234567
+```
+
+**تست:** `npm test` و `npm run typecheck`. تست‌های پایگاه داده فقط با `TEST_DATABASE_URL`
+اجرا می‌شوند و داده‌ی کدها را پاک می‌کنند؛ یک پایگاه داده‌ی جداگانه بدهید.
+
+**استقرار:** پراکسی جلوی برنامه باید هدر `X-Forwarded-For` را تنظیم کند؛ محدودیت IP به آن تکیه دارد.
 
 ## مستندات
 
