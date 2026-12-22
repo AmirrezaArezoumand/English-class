@@ -1,0 +1,411 @@
+// پیش‌نویس فاز ۰. نسخه‌ی اجرایی و migration در فاز ۲ ساخته می‌شود.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum Level {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  INITIATED
+  VERIFIED
+  FAILED
+}
+
+enum DiscountType {
+  PERCENT
+  AMOUNT
+}
+
+enum RegistrationState {
+  HELD
+  CONFIRMED
+  CANCELED
+}
+
+enum PlacementState {
+  SUBMITTED
+  BOOKED
+  COMPLETED
+  CANCELED
+}
+
+enum SubmissionState {
+  SUBMITTED
+  GRADED
+  RETURNED
+}
+
+
+model User {
+  id            String               @id @default(cuid())
+  phone         String               @unique
+  fullName      String?
+  role          Role                 @default(STUDENT)
+  createdAt     DateTime             @default(now())
+  sessions      Session[]
+  teacher       TeacherProfile?
+  orders        Order[]
+  enrollments   Enrollment[]
+  progress      LessonProgress[]
+  attempts      QuizAttempt[]
+  submissions   Submission[]
+  registrations ClassRegistration[]
+  placements    PlacementRequest[]
+  certificates  Certificate[]
+  redemptions   DiscountRedemption[]
+}
+
+model OtpCode {
+  id         String    @id @default(cuid())
+  phone      String
+  codeHash   String
+  ip         String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+  @@index([ip, createdAt])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TeacherProfile {
+  id             String          @id @default(cuid())
+  userId         String          @unique
+  bio            String?
+  photoKey       String?
+  user           User            @relation(fields: [userId], references: [id])
+  courses        Course[]
+  liveClasses    LiveClass[]
+  interviewSlots InterviewSlot[]
+}
+
+model Course {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  title        String
+  summary      String
+  description  String
+  level        Level
+  topic        String
+  priceRial    BigInt         @default(0)
+  coverKey     String?
+  status       PublishStatus  @default(DRAFT)
+  teacherId    String
+  teacher      TeacherProfile @relation(fields: [teacherId], references: [id])
+  chapters     Chapter[]
+  orderItems   OrderItem[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+}
+
+model Chapter {
+  id       String   @id @default(cuid())
+  courseId String
+  title    String
+  position Int
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons  Lesson[]
+
+  @@unique([courseId, position])
+}
+
+model Lesson {
+  id          String           @id @default(cuid())
+  chapterId   String
+  title       String
+  position    Int
+  isFree      Boolean          @default(false)
+  videoKey    String?
+  durationSec Int?
+  chapter     Chapter          @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  progress    LessonProgress[]
+  quiz        Quiz?
+  assignment  Assignment?
+
+  @@unique([chapterId, position])
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  course    Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model LessonProgress {
+  userId      String
+  lessonId    String
+  positionSec Int       @default(0)
+  completedAt DateTime?
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id])
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([userId, lessonId])
+}
+
+model Quiz {
+  id        String        @id @default(cuid())
+  lessonId  String        @unique
+  passScore Int           @default(70)
+  lesson    Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  questions Question[]
+  attempts  QuizAttempt[]
+}
+
+model Question {
+  id           String @id @default(cuid())
+  quizId       String
+  text         String
+  options      Json
+  correctIndex Int
+  position     Int
+  quiz         Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  quizId    String
+  userId    String
+  answers   Json
+  score     Int
+  createdAt DateTime @default(now())
+  quiz      Quiz     @relation(fields: [quizId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Assignment {
+  id          String       @id @default(cuid())
+  lessonId    String       @unique
+  prompt      String
+  lesson      Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  submissions Submission[]
+}
+
+model Submission {
+  id           String          @id @default(cuid())
+  assignmentId String
+  userId       String
+  text         String?
+  fileKey      String?
+  state        SubmissionState @default(SUBMITTED)
+  feedback     String?
+  createdAt    DateTime        @default(now())
+  assignment   Assignment      @relation(fields: [assignmentId], references: [id])
+  user         User            @relation(fields: [userId], references: [id])
+}
+
+model Certificate {
+  id       String   @id @default(cuid())
+  code     String   @unique
+  userId   String
+  courseId String
+  fullName String
+  issuedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id])
+  course   Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model LiveClass {
+  id            String              @id @default(cuid())
+  teacherId     String
+  title         String
+  startsAt      DateTime
+  durationMin   Int
+  capacity      Int
+  priceRial     BigInt              @default(0)
+  meetingUrl    String?
+  status        PublishStatus       @default(DRAFT)
+  teacher       TeacherProfile      @relation(fields: [teacherId], references: [id])
+  registrations ClassRegistration[]
+  orderItems    OrderItem[]
+}
+
+model ClassRegistration {
+  id            String            @id @default(cuid())
+  classId       String
+  userId        String
+  state         RegistrationState @default(HELD)
+  holdExpiresAt DateTime?
+  liveClass     LiveClass         @relation(fields: [classId], references: [id])
+  user          User              @relation(fields: [userId], references: [id])
+
+  @@unique([classId, userId])
+}
+
+model Order {
+  id           String              @id @default(cuid())
+  userId       String
+  status       OrderStatus         @default(PENDING)
+  subtotalRial BigInt
+  discountRial BigInt              @default(0)
+  totalRial    BigInt
+  createdAt    DateTime            @default(now())
+  user         User                @relation(fields: [userId], references: [id])
+  items        OrderItem[]
+  payments     Payment[]
+  redemption   DiscountRedemption?
+}
+
+model OrderItem {
+  id          String     @id @default(cuid())
+  orderId     String
+  courseId    String?
+  liveClassId String?
+  priceRial   BigInt
+  order       Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  course      Course?    @relation(fields: [courseId], references: [id])
+  liveClass   LiveClass? @relation(fields: [liveClassId], references: [id])
+}
+
+model Payment {
+  id         String        @id @default(cuid())
+  orderId    String
+  gateway    String
+  authority  String
+  refId      String?
+  amountRial BigInt
+  status     PaymentStatus @default(INITIATED)
+  verifiedAt DateTime?
+  order      Order         @relation(fields: [orderId], references: [id])
+
+  @@unique([gateway, authority])
+}
+
+model DiscountCode {
+  id          String               @id @default(cuid())
+  code        String               @unique
+  type        DiscountType
+  value       BigInt
+  startsAt    DateTime?
+  endsAt      DateTime?
+  maxUses     Int?
+  redemptions DiscountRedemption[]
+}
+
+model DiscountRedemption {
+  id      String       @id @default(cuid())
+  codeId  String
+  userId  String
+  orderId String       @unique
+  code    DiscountCode @relation(fields: [codeId], references: [id])
+  user    User         @relation(fields: [userId], references: [id])
+  order   Order        @relation(fields: [orderId], references: [id])
+}
+
+model InterviewSlot {
+  id        String            @id @default(cuid())
+  teacherId String
+  startsAt  DateTime
+  teacher   TeacherProfile    @relation(fields: [teacherId], references: [id])
+  request   PlacementRequest?
+
+  @@unique([teacherId, startsAt])
+}
+
+model PlacementRequest {
+  id              String         @id @default(cuid())
+  userId          String
+  writingText     String
+  slotId          String?        @unique
+  state           PlacementState @default(SUBMITTED)
+  level           Level?
+  recommendedSlug String?
+  teacherNote     String?
+  createdAt       DateTime       @default(now())
+  user            User           @relation(fields: [userId], references: [id])
+  slot            InterviewSlot? @relation(fields: [slotId], references: [id])
+}
+
+model Post {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  body        String
+  status      PublishStatus @default(DRAFT)
+  publishedAt DateTime?
+}
+
+model Resource {
+  id      String        @id @default(cuid())
+  title   String
+  fileKey String
+  status  PublishStatus @default(DRAFT)
+}
+
+model Page {
+  slug  String @id
+  title String
+  body  String
+}
+
+model SiteSetting {
+  key   String @id
+  value Json
+}
+
+model Stat {
+  id        String  @id @default(cuid())
+  label     String
+  value     String
+  position  Int
+  isVisible Boolean @default(false)
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  createdAt DateTime @default(now())
+}
