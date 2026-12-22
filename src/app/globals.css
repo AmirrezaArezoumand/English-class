@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #1a0b2e;
+  --surface: #2a1648;
+  --text: #f8f5ff;
+  --muted: #cbbfe0;
+  --line: #4a3370;
+  --accent: #f5b83d;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f8f5fc;
+  --surface: #ffffff;
+  --text: #23103d;
+  --muted: #5b4a75;
+  --line: #ddd2ee;
+  --accent: #6b3fa8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-brand: #7c4dba;
+  --color-gold: #f5b83d;
+  --color-ink: #23103d;
+  --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors; }
+  .btn-primary { @apply bg-gold text-ink hover:bg-[#ffca5c]; }
+  .btn-secondary { @apply border border-accent text-text hover:bg-surface; }
+  .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-full border border-line hover:bg-surface; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .ribbon path { stroke-dasharray: 1; animation: draw 1.4s ease-out both; }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
