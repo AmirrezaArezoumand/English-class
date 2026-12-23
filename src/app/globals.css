@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+.theme-dark {
   --bg: #1a0b2e;
   --surface: #2a1648;
   --text: #f8f5ff;
@@ -32,6 +33,9 @@
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
 }
 
+.page-fill { fill: #1a0b2e; }
+:root[data-theme="light"] .page-fill { fill: #f8f5fc; }
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -46,6 +50,11 @@ body {
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors; }
   .btn-primary { @apply bg-gold text-ink hover:bg-[#ffca5c]; }
   .btn-secondary { @apply border border-accent text-text hover:bg-surface; }
+  .glass { @apply rounded-3xl border border-line backdrop-blur-md; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+  .card { @apply rounded-3xl border border-line bg-surface shadow-lg shadow-black/10; }
+  .section-title { @apply flex items-center gap-3 text-xl font-extrabold sm:text-3xl; }
+  .section-title::before { content: ""; @apply h-1.5 w-8 shrink-0 rounded-full bg-gold; }
+  .icon-tile { @apply grid size-12 shrink-0 place-items-center rounded-2xl border border-line bg-brand/20 text-accent; }
   .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-full border border-line hover:bg-surface; }
 }
 
