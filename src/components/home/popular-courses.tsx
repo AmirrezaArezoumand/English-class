@@ -1,10 +1,23 @@
 import { ChevronLeft, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CourseCard } from "@/features/courses/course-card";
+import { getDb } from "@/lib/db";
 import { toPersianNumber } from "@/lib/format";
 import { sampleCourses } from "@/lib/sample-courses";
 
-export function PopularCourses() {
+async function publishedCourses() {
+  try {
+    return await getDb().course.findMany({ where: { status: "PUBLISHED" }, orderBy: { createdAt: "desc" }, take: 4 });
+  } catch (error) {
+    // The home page must still open when the database is unreachable.
+    console.error("Could not load courses", error);
+    return [];
+  }
+}
+
+export async function PopularCourses() {
+  const courses = await publishedCourses();
   return (
     <section aria-labelledby="popular-courses" className="container-page mt-12">
       <div className="flex items-center justify-between gap-4">
@@ -14,10 +27,15 @@ export function PopularCourses() {
           <ChevronLeft aria-hidden className="size-4" />
         </Link>
       </div>
+      {courses.length > 0 ? (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {courses.map((course) => <li key={course.id}><CourseCard course={course} /></li>)}
+        </ul>
+      ) : (
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {sampleCourses.map(({ slug, title, summary, tag, sessions, icon: Icon, image }) => (
           <li key={slug}>
-            <Link href={`/courses/${slug}`} className="card group relative flex h-full overflow-hidden transition hover:border-gold motion-safe:hover:-translate-y-1 sm:flex-col">
+            <Link href="/courses" className="card group relative flex h-full overflow-hidden transition hover:border-gold motion-safe:hover:-translate-y-1 sm:flex-col">
               <div className="relative w-32 shrink-0 overflow-hidden sm:aspect-[2/1] sm:w-full">
                 <Image src={image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 8rem" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
                 <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-t from-surface to-transparent to-40% sm:block" />
@@ -43,6 +61,7 @@ export function PopularCourses() {
           </li>
         ))}
       </ul>
+      )}
     </section>
   );
 }

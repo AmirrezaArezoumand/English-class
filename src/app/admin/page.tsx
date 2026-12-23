@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LogoutButton } from "@/components/layout/logout-button";
 import { requireRole } from "@/features/auth/session";
 import { toPersianNumber } from "@/lib/format";
@@ -13,7 +14,10 @@ export default async function AdminPage() {
     <div className="container-page space-y-6 py-12">
       <h1 className="text-2xl font-extrabold">پنل ادمین</h1>
       <p className="text-muted">تعداد کاربران: {toPersianNumber(users)}</p>
-      <LogoutButton />
+      <div className="flex flex-wrap gap-3">
+        <Link href="/admin/courses" className="btn btn-primary">مدیریت دوره‌ها</Link>
+        <LogoutButton />
+      </div>
     </div>
   );
 }

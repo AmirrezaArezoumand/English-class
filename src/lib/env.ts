@@ -7,6 +7,19 @@ const schema = z.object({
   SMS_PROVIDER: z.enum(["console"]).default("console"),
 });
 
+const storageSchema = z.object({
+  S3_ENDPOINT: z.url(),
+  S3_REGION: z.string().default("us-east-1"),
+  S3_BUCKET: z.string().min(3),
+  S3_ACCESS_KEY: z.string().min(1),
+  S3_SECRET_KEY: z.string().min(1),
+});
+
+/** Kept apart so that sign-in works before storage is configured. */
+export function getStorageEnv() {
+  return storageSchema.parse(process.env);
+}
+
 export function getEnv() {
   return schema.parse(process.env);
 }
