@@ -14,7 +14,7 @@ const items = [
 export function BottomNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="ناوبری پایین" className="fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t border-line bg-surface shadow-[0_-8px_24px_rgb(0_0_0/0.25)] pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav aria-label="ناوبری پایین" className="fixed inset-x-0 bottom-0 z-40 rounded-t-[1.25rem] border-t border-line bg-surface shadow-[0_-8px_24px_rgb(0_0_0/0.25)] pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="grid grid-cols-4">
         {items.map(({ href, label, icon: Icon }) => (
           <li key={href}>
