@@ -55,6 +55,8 @@ body {
   .section-title { @apply flex items-center gap-3 text-xl font-extrabold sm:text-3xl; }
   .section-title::before { content: ""; @apply h-1.5 w-8 shrink-0 rounded-full bg-gold; }
   .icon-tile { @apply grid size-12 shrink-0 place-items-center rounded-2xl border border-line bg-brand/20 text-accent; }
+  .label { @apply grid gap-1 text-sm font-bold; }
+  .field { @apply min-h-12 w-full rounded-2xl border border-line bg-bg px-4 font-normal; }
   .icon-button { @apply grid size-11 shrink-0 place-items-center rounded-full border border-line hover:bg-surface; }
 }
 
