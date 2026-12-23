@@ -7,6 +7,21 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Level {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
 enum Role {
   ADMIN
   TEACHER
@@ -20,6 +35,8 @@ model User {
   role      Role      @default(STUDENT)
   createdAt DateTime  @default(now())
   sessions  Session[]
+  teacher     TeacherProfile?
+  enrollments Enrollment[]
 }
 
 model OtpCode {
@@ -44,4 +61,63 @@ model Session {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model TeacherProfile {
+  id      String   @id @default(cuid())
+  userId  String   @unique
+  user    User     @relation(fields: [userId], references: [id])
+  courses Course[]
+}
+
+model Course {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  summary     String
+  description String
+  level       Level
+  topic       String
+  priceRial   BigInt         @default(0)
+  coverKey    String?
+  status      PublishStatus  @default(DRAFT)
+  createdAt   DateTime       @default(now())
+  teacherId   String
+  teacher     TeacherProfile @relation(fields: [teacherId], references: [id])
+  chapters    Chapter[]
+  enrollments Enrollment[]
+}
+
+model Chapter {
+  id       String   @id @default(cuid())
+  courseId String
+  title    String
+  position Int
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons  Lesson[]
+
+  @@unique([courseId, position])
+}
+
+model Lesson {
+  id        String  @id @default(cuid())
+  chapterId String
+  title     String
+  position  Int
+  isFree    Boolean @default(false)
+  videoKey  String?
+  chapter   Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, position])
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  course    Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
 }
