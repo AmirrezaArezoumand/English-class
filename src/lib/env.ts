@@ -15,6 +15,17 @@ const storageSchema = z.object({
   S3_SECRET_KEY: z.string().min(1),
 });
 
+const paymentSchema = z.object({
+  APP_ORIGIN: z.url().default("http://localhost:3000"),
+  PAYMENT_PROVIDER: z.enum(["mock", "zarinpal"]).default("mock"),
+  ZARINPAL_MERCHANT_ID: z.string().default(""),
+  ZARINPAL_SANDBOX: z.enum(["true", "false"]).default("false"),
+});
+
+export function getPaymentEnv() {
+  return paymentSchema.parse(process.env);
+}
+
 /** Kept apart so that sign-in works before storage is configured. */
 export function getStorageEnv() {
   return storageSchema.parse(process.env);
