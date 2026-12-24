@@ -19,7 +19,7 @@
 
 | مسیر | صفحه | فاز |
 |---|---|---|
-| `/checkout/[orderId]` | خلاصه‌ی سفارش و کد تخفیف | ۴ |
+| `/checkout/[courseSlug]` | خلاصه‌ی خرید و کد تخفیف | ۴ |
 | `/api/payments/callback` | بازگشت از درگاه | ۴ |
 | `/checkout/result` | نتیجه | ۴ |
 

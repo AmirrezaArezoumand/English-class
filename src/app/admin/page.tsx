@@ -16,6 +16,8 @@ export default async function AdminPage() {
       <p className="text-muted">تعداد کاربران: {toPersianNumber(users)}</p>
       <div className="flex flex-wrap gap-3">
         <Link href="/admin/courses" className="btn btn-primary">مدیریت دوره‌ها</Link>
+        <Link href="/admin/orders" className="btn btn-secondary">سفارش‌ها</Link>
+        <Link href="/admin/discounts" className="btn btn-secondary">کدهای تخفیف</Link>
         <LogoutButton />
       </div>
     </div>
