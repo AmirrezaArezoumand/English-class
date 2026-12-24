@@ -37,6 +37,8 @@ model User {
   sessions  Session[]
   teacher     TeacherProfile?
   enrollments Enrollment[]
+  orders      Order[]
+  redemptions DiscountRedemption[]
 }
 
 model OtpCode {
@@ -86,6 +88,7 @@ model Course {
   teacher     TeacherProfile @relation(fields: [teacherId], references: [id])
   chapters    Chapter[]
   enrollments Enrollment[]
+  orderItems  OrderItem[]
 }
 
 model Chapter {
@@ -120,4 +123,89 @@ model Enrollment {
   course    Course   @relation(fields: [courseId], references: [id])
 
   @@unique([userId, courseId])
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELED
+}
+
+enum PaymentStatus {
+  INITIATED
+  VERIFIED
+  FAILED
+}
+
+enum DiscountType {
+  PERCENT
+  AMOUNT
+}
+
+// One order per payment attempt: its amounts never change after it is created.
+model Order {
+  id           String              @id @default(cuid())
+  userId       String
+  status       OrderStatus         @default(PENDING)
+  subtotalRial BigInt
+  discountRial BigInt              @default(0)
+  totalRial    BigInt
+  createdAt    DateTime            @default(now())
+  user         User                @relation(fields: [userId], references: [id])
+  items        OrderItem[]
+  payments     Payment[]
+  redemption   DiscountRedemption?
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id       String @id @default(cuid())
+  orderId  String
+  courseId String
+  priceRial BigInt
+  order    Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id])
+
+  @@index([orderId])
+}
+
+model Payment {
+  id         String        @id @default(cuid())
+  orderId    String
+  gateway    String
+  authority  String
+  refId      String?
+  cardPan    String?
+  amountRial BigInt
+  status     PaymentStatus @default(INITIATED)
+  createdAt  DateTime      @default(now())
+  verifiedAt DateTime?
+  order      Order         @relation(fields: [orderId], references: [id])
+
+  @@unique([gateway, authority])
+  @@index([orderId])
+}
+
+model DiscountCode {
+  id          String               @id @default(cuid())
+  code        String               @unique
+  type        DiscountType
+  value       BigInt
+  endsAt      DateTime?
+  maxUses     Int?
+  createdAt   DateTime             @default(now())
+  redemptions DiscountRedemption[]
+}
+
+model DiscountRedemption {
+  id      String       @id @default(cuid())
+  codeId  String
+  userId  String
+  orderId String       @unique
+  code    DiscountCode @relation(fields: [codeId], references: [id])
+  user    User         @relation(fields: [userId], references: [id])
+  order   Order        @relation(fields: [orderId], references: [id])
+
+  @@index([codeId])
 }
