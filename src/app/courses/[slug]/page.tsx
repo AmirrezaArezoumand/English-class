@@ -47,7 +47,7 @@ export default async function CoursePage({ params }: Props) {
               <button className="btn btn-primary">ثبت‌نام رایگان</button>
             </form>
           ) : (
-            <span className="text-sm text-muted">خرید آنلاین به‌زودی فعال می‌شود. برای ثبت‌نام <Link href="/contact" className="underline">تماس بگیرید</Link>.</span>
+            <Link href={`/checkout/${course.slug}`} className="btn btn-primary">خرید دوره</Link>
           )}
         </div>
       </header>
