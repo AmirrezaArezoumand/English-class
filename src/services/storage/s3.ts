@@ -49,6 +49,14 @@ export function createStorage(config: StorageConfig) {
       const head = await client.send(new HeadObjectCommand({ Bucket, Key }));
       return { size: head.ContentLength ?? 0 };
     },
+    /** Null when nothing is stored under the key. */
+    async size(Key: string) {
+      try {
+        return (await client.send(new HeadObjectCommand({ Bucket, Key }))).ContentLength ?? 0;
+      } catch {
+        return null;
+      }
+    },
     async abortUpload(Key: string, UploadId: string) {
       await client.send(new AbortMultipartUploadCommand({ Bucket, Key, UploadId }));
     },
@@ -56,8 +64,10 @@ export function createStorage(config: StorageConfig) {
       await client.send(new DeleteObjectCommand({ Bucket, Key }));
     },
     /** A temporary link; the bucket itself stays private. */
-    signedUrl(Key: string, expiresIn: number) {
-      return getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn });
+    signedUrl(Key: string, expiresIn: number, downloadName?: string) {
+      // A download name makes the browser save the file instead of showing it.
+      const ResponseContentDisposition = downloadName && `attachment; filename="${downloadName}"`;
+      return getSignedUrl(client, new GetObjectCommand({ Bucket, Key, ResponseContentDisposition }), { expiresIn });
     },
   };
 }

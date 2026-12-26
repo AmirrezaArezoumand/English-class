@@ -18,6 +18,7 @@ export default async function AdminPage() {
         <Link href="/admin/courses" className="btn btn-primary">مدیریت دوره‌ها</Link>
         <Link href="/admin/classes" className="btn btn-secondary">کلاس‌های زنده</Link>
         <Link href="/admin/placement" className="btn btn-secondary">تعیین سطح</Link>
+        <Link href="/admin/submissions" className="btn btn-secondary">تکالیف</Link>
         <Link href="/admin/orders" className="btn btn-secondary">سفارش‌ها</Link>
         <Link href="/admin/discounts" className="btn btn-secondary">کدهای تخفیف</Link>
         <LogoutButton />

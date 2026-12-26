@@ -6,6 +6,18 @@ export const PART_SIZE = 10 * MB;
 export const UPLOAD_KINDS = {
   video: { types: { "video/mp4": "mp4" }, maxBytes: 2048 * MB },
   cover: { types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, maxBytes: 5 * MB },
+  submission: {
+    types: {
+      "application/pdf": "pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "audio/mpeg": "mp3",
+      "audio/mp4": "m4a",
+      "audio/x-m4a": "m4a",
+    },
+    maxBytes: 20 * MB,
+  },
 } as const;
 export type UploadKind = keyof typeof UPLOAD_KINDS;
 

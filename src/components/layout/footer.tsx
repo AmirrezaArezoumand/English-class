@@ -17,6 +17,9 @@ export function Footer() {
                 <Link href={href} className="block py-2 text-sm text-muted hover:text-text">{label}</Link>
               </li>
             ))}
+            <li>
+              <Link href="/verify" className="block py-2 text-sm text-muted hover:text-text">اعتبارسنجی گواهی</Link>
+            </li>
           </ul>
         </nav>
       </div>

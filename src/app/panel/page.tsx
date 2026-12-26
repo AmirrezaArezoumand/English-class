@@ -4,6 +4,8 @@ import { LogoutButton } from "@/components/layout/logout-button";
 import { requireUser } from "@/features/auth/session";
 import { CourseCard } from "@/features/courses/course-card";
 import { priceLabel } from "@/features/courses/labels";
+import { ProgressBar } from "@/features/learning/progress-bar";
+import { courseProgress } from "@/features/learning/service";
 import { itemTitle } from "@/features/payments/item";
 import { PlacementResult } from "@/features/placement/result";
 import { formatWhen } from "@/lib/jalali";
@@ -19,6 +21,10 @@ export default async function PanelPage() {
     include: { items: { include: { course: true, liveClass: true } }, payments: { where: { status: "VERIFIED" } } },
     orderBy: { createdAt: "desc" },
   });
+  const courses = await Promise.all(
+    enrollments.map(async ({ course }) => ({ course, progress: await courseProgress(getDb(), user.id, course.id) })),
+  );
+  const certificates = await getDb().certificate.findMany({ where: { userId: user.id }, orderBy: { issuedAt: "desc" } });
   // Classes stay listed until a few hours after they start.
   const registrations = await getDb().classRegistration.findMany({
     where: { userId: user.id, state: { in: ["CONFIRMED", "REVIEW"] }, liveClass: { startsAt: { gt: new Date(Date.now() - 6 * 3_600_000) } } },
@@ -35,8 +41,32 @@ export default async function PanelPage() {
         <p className="text-muted">هنوز دوره‌ای ندارید. <Link href="/courses" className="underline">دیدن دوره‌ها</Link></p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {enrollments.map(({ course }) => <li key={course.id}><CourseCard course={course} /></li>)}
+          {courses.map(({ course, progress }) => (
+            <li key={course.id} className="space-y-3">
+              <CourseCard course={course} />
+              <ProgressBar value={progress.percent} label="پیشرفت" />
+              {progress.complete ? (
+                <Link href={`/panel/certificate/${course.id}`} className="btn btn-primary w-full">گواهی دوره</Link>
+              ) : (
+                progress.nextLessonId && (
+                  <Link href={`/panel/learn/${course.slug}/${progress.nextLessonId}`} className="btn btn-secondary w-full">ادامه‌ی یادگیری</Link>
+                )
+              )}
+            </li>
+          ))}
         </ul>
+      )}
+      {certificates.length > 0 && (
+        <>
+          <h2 className="section-title">گواهی‌ها</h2>
+          <ul className="card divide-y divide-line px-5">
+            {certificates.map((certificate) => (
+              <li key={certificate.id}>
+                <Link href={`/panel/certificate/${certificate.courseId}`} className="flex min-h-12 items-center underline">{certificate.courseTitle}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {registrations.length > 0 && (
         <>
