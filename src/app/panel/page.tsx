@@ -42,8 +42,9 @@ export default async function PanelPage() {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {courses.map(({ course, progress }) => (
-            <li key={course.id} className="space-y-3">
-              <CourseCard course={course} />
+            <li key={course.id} className="flex flex-col gap-3">
+              {/* The card is full height on its own, so here it takes only the space left above the progress. */}
+              <div className="flex-1"><CourseCard course={course} /></div>
               <ProgressBar value={progress.percent} label="پیشرفت" />
               {progress.complete ? (
                 <Link href={`/panel/certificate/${course.id}`} className="btn btn-primary w-full">گواهی دوره</Link>
