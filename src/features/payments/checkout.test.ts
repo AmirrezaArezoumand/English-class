@@ -3,6 +3,8 @@ import { after, beforeEach, describe, test } from "node:test";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../../generated/prisma/client.ts";
 import type { PaymentGateway, VerifyOutcome } from "../../services/payment/types.ts";
+import { registerFree } from "../live/register.ts";
+import { HOLD_MS } from "../live/seats.ts";
 import { RESERVATION_MS, settlePayment, startCheckout } from "./checkout.ts";
 
 const url = process.env.TEST_DATABASE_URL;
@@ -30,7 +32,7 @@ describe("checkout (needs TEST_DATABASE_URL)", { skip: !url }, () => {
 
   // This deletes rows: point TEST_DATABASE_URL at a throwaway database.
   async function clear() {
-    for (const table of [db.discountRedemption, db.payment, db.orderItem, db.order, db.discountCode, db.enrollment, db.course, db.teacherProfile, db.user]) {
+    for (const table of [db.discountRedemption, db.payment, db.orderItem, db.order, db.discountCode, db.enrollment, db.classRegistration, db.liveClass, db.course, db.teacherProfile, db.user]) {
       await (table as { deleteMany(): Promise<unknown> }).deleteMany();
     }
   }
@@ -111,5 +113,49 @@ describe("checkout (needs TEST_DATABASE_URL)", { skip: !url }, () => {
     assert.equal((await buy(id, "FREE")).kind, "free");
     assert.equal(next, before);
     assert.equal(await enrolled(), 1);
+  });
+
+  const liveClass = async (capacity: number, priceRial = 500_000n) => {
+    const { teacherId } = await db.course.findFirstOrThrow();
+    const data = { teacherId, title: "L", startsAt: new Date(Date.now() + 86_400_000), durationMin: 60, capacity, priceRial, status: "PUBLISHED" as const };
+    return (await db.liveClass.create({ data })).id;
+  };
+  const join = (userId: string, liveClassId: string, when = new Date()) =>
+    startCheckout({ ...deps, now: when }, { userId, liveClassId, code: "", callbackUrl: "x" });
+  const stateOf = async (userId: string) => (await db.classRegistration.findFirst({ where: { userId } }))?.state;
+
+  test("the last seat goes to one buyer, and a canceled payment frees it", async () => {
+    const id = await liveClass(1);
+    const [a, b] = [await user(1), await user(2)];
+    const results = await Promise.all([join(a, id), join(b, id)]);
+    assert.deepEqual(results.map((r) => r.kind).sort(), ["error", "redirect"]);
+    const [winner, loser] = results[0].kind === "redirect" ? [a, b] : [b, a];
+    assert.equal(await stateOf(winner), "HELD");
+    await back(true);
+    assert.equal(await stateOf(winner), "CANCELED");
+    assert.equal((await join(loser, id)).kind, "redirect");
+    await back();
+    assert.equal(await stateOf(loser), "CONFIRMED");
+  });
+
+  test("money that arrives after the seat was resold is flagged for the admin", async () => {
+    const id = await liveClass(1);
+    const [a, b] = [await user(1), await user(2)];
+    await join(a, id, new Date(Date.now() - HOLD_MS - 1000));
+    const late = `A${next}`;
+    await join(b, id);
+    await back();
+    assert.equal((await settlePayment(deps, { authority: late, canceled: false })).state, "paid");
+    assert.equal(await stateOf(b), "CONFIRMED");
+    assert.equal(await stateOf(a), "REVIEW");
+  });
+
+  test("free classes respect capacity; paid ones cannot be taken for free", async () => {
+    const free = await liveClass(1, 0n);
+    const paid = await liveClass(5);
+    const [a, b] = [await user(1), await user(2)];
+    const results = await Promise.all([registerFree(db, a, free), registerFree(db, b, free)]);
+    assert.deepEqual(results.sort(), ["full", "ok"]);
+    assert.equal(await registerFree(db, a, paid), "unavailable");
   });
 });

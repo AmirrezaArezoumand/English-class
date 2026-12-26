@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from "../../generated/prisma/client.ts";
 import type { PaymentGateway } from "../../services/payment/types.ts";
+import { HOLD_MS, lockClass, setRegistration, takenSeats } from "../live/seats.ts";
 import { applyDiscount, normalizeCode } from "./pricing.ts";
 
 /** How long an unfinished payment keeps a place among a code's limited uses. */
@@ -36,18 +37,39 @@ export async function findDiscount(tx: Tx, input: string, userId: string, now = 
 export type CheckoutResult =
   | { kind: "redirect"; url: string }
   | { kind: "free"; orderId: string }
-  | { kind: "error"; reason: "unavailable" | "owned" | "gateway" | CodeProblem };
+  | { kind: "error"; reason: "unavailable" | "owned" | "full" | "gateway" | CodeProblem };
+
+export type Product = { courseId: string } | { liveClassId: string };
+
+/** Checks that this user may buy the product now, and holds a seat for a class. */
+async function reserve(tx: Tx, product: Product, userId: string, now: Date) {
+  if ("courseId" in product) {
+    const course = await tx.course.findFirst({ where: { id: product.courseId, status: "PUBLISHED", priceRial: { gt: 0n } } });
+    if (!course) return { error: "unavailable" as const };
+    const owned = await tx.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: course.id } } });
+    if (owned) return { error: "owned" as const };
+    return { priceRial: course.priceRial, description: `خرید دوره‌ی ${course.title}` };
+  }
+  await lockClass(tx, product.liveClassId);
+  const live = await tx.liveClass.findFirst({
+    where: { id: product.liveClassId, status: "PUBLISHED", priceRial: { gt: 0n }, startsAt: { gt: now } },
+  });
+  if (!live) return { error: "unavailable" as const };
+  const mine = await tx.classRegistration.findUnique({ where: { classId_userId: { classId: live.id, userId } } });
+  if (mine?.state === "CONFIRMED" || mine?.state === "REVIEW") return { error: "owned" as const };
+  if ((await takenSeats(tx, live.id, now, userId)) >= live.capacity) return { error: "full" as const };
+  return { priceRial: live.priceRial, description: `ثبت‌نام کلاس ${live.title}`, holdClassId: live.id };
+}
 
 export async function startCheckout(
   { db, gateway, now = new Date() }: Deps,
-  input: { userId: string; courseId: string; code: string; callbackUrl: string },
+  input: Product & { userId: string; code: string; callbackUrl: string },
 ): Promise<CheckoutResult> {
+  const product: Product = "courseId" in input ? { courseId: input.courseId } : { liveClassId: input.liveClassId };
   const created = await db.$transaction(async (tx) => {
     const user = await tx.user.findUniqueOrThrow({ where: { id: input.userId } });
-    const course = await tx.course.findFirst({ where: { id: input.courseId, status: "PUBLISHED", priceRial: { gt: 0n } } });
-    if (!course) return { error: "unavailable" as const };
-    const owned = await tx.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId: course.id } } });
-    if (owned) return { error: "owned" as const };
+    const item = await reserve(tx, product, user.id, now);
+    if ("error" in item) return { error: item.error };
 
     let codeId: string | null = null;
     let discount = null;
@@ -60,30 +82,31 @@ export async function startCheckout(
       discount = found.code;
     }
 
-    const amounts = applyDiscount(course.priceRial, discount);
+    const amounts = applyDiscount(item.priceRial, discount);
     const order = await tx.order.create({
       data: {
         userId: user.id,
-        subtotalRial: course.priceRial,
+        subtotalRial: item.priceRial,
         ...amounts,
         createdAt: now,
-        items: { create: { courseId: course.id, priceRial: course.priceRial } },
+        items: { create: { ...product, priceRial: item.priceRial } },
         ...(codeId ? { redemption: { create: { codeId, userId: user.id } } } : {}),
       },
     });
-    if (amounts.totalRial === 0n) await complete(tx, order.id);
-    return { order, course, user };
+    if (item.holdClassId) await setRegistration(tx, item.holdClassId, user.id, "HELD", now);
+    if (amounts.totalRial === 0n) await complete(tx, order.id, now);
+    return { order, description: item.description, user };
   });
 
   if ("error" in created) return { kind: "error", reason: created.error! };
-  const { order, course, user } = created;
+  const { order, description, user } = created;
   if (order.totalRial === 0n) return { kind: "free", orderId: order.id };
 
   try {
     const bank = gateway();
     const started = await bank.start({
       amountRial: order.totalRial,
-      description: `خرید دوره‌ی ${course.title}`,
+      description,
       callbackUrl: input.callbackUrl,
       mobile: user.phone,
       orderId: order.id,
@@ -94,20 +117,47 @@ export async function startCheckout(
     return { kind: "redirect", url: started.redirectUrl };
   } catch (error) {
     console.error("Could not start the payment", error);
-    await db.order.update({ where: { id: order.id }, data: { status: "CANCELED" } });
+    await db.$transaction((tx) => cancel(tx, order.id, now));
     return { kind: "error", reason: "gateway" };
   }
 }
 
 /** Marks the order paid and gives access. Safe to run twice. */
-async function complete(tx: Tx, orderId: string) {
+async function complete(tx: Tx, orderId: string, now: Date) {
   const order = await tx.order.update({ where: { id: orderId }, data: { status: "PAID" }, include: { items: true } });
-  for (const item of order.items) {
-    await tx.enrollment.upsert({
-      where: { userId_courseId: { userId: order.userId, courseId: item.courseId } },
-      update: {},
-      create: { userId: order.userId, courseId: item.courseId },
+  for (const { courseId, liveClassId } of order.items) {
+    if (courseId) {
+      await tx.enrollment.upsert({
+        where: { userId_courseId: { userId: order.userId, courseId } },
+        update: {},
+        create: { userId: order.userId, courseId },
+      });
+    } else if (liveClassId) {
+      await lockClass(tx, liveClassId);
+      const live = await tx.liveClass.findUniqueOrThrow({ where: { id: liveClassId } });
+      // A late payment can arrive after the hold ran out and someone else took the seat.
+      const seatFree = live.status === "PUBLISHED" && (await takenSeats(tx, liveClassId, now, order.userId)) < live.capacity;
+      await setRegistration(tx, liveClassId, order.userId, seatFree ? "CONFIRMED" : "REVIEW", now);
+    }
+  }
+}
+
+/** Closes an unpaid order and frees its seat, unless the same buyer has another attempt open. */
+async function cancel(tx: Tx, orderId: string, now: Date) {
+  const changed = await tx.order.updateMany({ where: { id: orderId, status: "PENDING" }, data: { status: "CANCELED" } });
+  if (changed.count === 0) return;
+  const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { items: true } });
+  for (const { liveClassId } of order.items) {
+    if (!liveClassId) continue;
+    const other = await tx.order.count({
+      where: { userId: order.userId, status: "PENDING", createdAt: { gt: new Date(now.getTime() - HOLD_MS) }, items: { some: { liveClassId } } },
     });
+    if (other === 0) {
+      await tx.classRegistration.updateMany({
+        where: { classId: liveClassId, userId: order.userId, state: "HELD" },
+        data: { state: "CANCELED", holdExpiresAt: null },
+      });
+    }
   }
 }
 
@@ -128,10 +178,10 @@ export async function settlePayment(
   if (payment.status === "VERIFIED") return { orderId, state: "paid" };
 
   const fail = () =>
-    db.$transaction([
-      db.payment.updateMany({ where: { id: payment.id, status: { not: "VERIFIED" } }, data: { status: "FAILED" } }),
-      db.order.updateMany({ where: { id: orderId, status: "PENDING" }, data: { status: "CANCELED" } }),
-    ]);
+    db.$transaction(async (tx) => {
+      await tx.payment.updateMany({ where: { id: payment.id, status: { not: "VERIFIED" } }, data: { status: "FAILED" } });
+      await cancel(tx, orderId, now);
+    });
 
   if (input.canceled) {
     await fail();
@@ -157,7 +207,7 @@ export async function settlePayment(
       where: { id: payment.id, status: { not: "VERIFIED" } },
       data: { status: "VERIFIED", refId, cardPan, verifiedAt: now },
     });
-    if (first.count === 1) await complete(tx, orderId);
+    if (first.count === 1) await complete(tx, orderId, now);
   });
   return { orderId, state: "paid" };
 }
