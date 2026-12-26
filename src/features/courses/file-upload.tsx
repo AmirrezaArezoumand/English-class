@@ -5,7 +5,7 @@ import { toPersianNumber } from "@/lib/format";
 import { PART_SIZE, type UploadKind, UPLOAD_KINDS } from "./rules";
 import { cancelUpload, finishUpload, startUpload } from "./upload-actions";
 
-export function FileUpload({ kind, id, label }: { kind: UploadKind; id: string; label: string }) {
+export function FileUpload({ kind, id, label }: { kind: Exclude<UploadKind, "submission">; id: string; label: string }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
