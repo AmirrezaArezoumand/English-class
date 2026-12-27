@@ -47,7 +47,7 @@ export async function Hero() {
           </p>
         </div>
 
-        <div className="order-2 flex flex-wrap gap-3 text-[0.95rem] lg:hidden">
+        <div className="order-2 grid grid-cols-2 gap-2.5 text-[clamp(0.8rem,3.8vw,1rem)] lg:hidden">
           <HeroButtons />
         </div>
 
@@ -91,7 +91,7 @@ export async function Hero() {
       </ul>
 
       {/* Phone ribbon, traced from the mobile reference. It sits in the flow, between the buttons and the tiles. */}
-      <svg aria-hidden viewBox="3 66 331 56" preserveAspectRatio="none" className="mt-2.5 block aspect-[331/56] w-full sm:hidden">
+      <svg aria-hidden viewBox="3 66 331 56" preserveAspectRatio="none" className="mt-1 block aspect-[331/56] w-full sm:hidden">
         <path className="page-fill" d="M3 99C28 110 60 118.7 98 118.7C200 118.7 250 102 292 102C305 102 320 104 334 108V123H3Z" />
         <path d="M3 70C30 93 70 113.5 115 113.5C190 113.5 230 74.5 288 74.5C305 74.5 320 79 334 86V108C320 104 305 102 292 102C250 102 200 118.7 98 118.7C60 118.7 28 110 3 99Z" fill="#3b225f" />
         <path d="M3 70C30 93 70 113.5 115 113.5C190 113.5 230 74.5 288 74.5C305 74.5 320 79 334 86" fill="none" stroke="var(--color-gold)" strokeWidth="1.5" strokeOpacity="0.75" vectorEffect="non-scaling-stroke" />
@@ -110,12 +110,12 @@ export async function Hero() {
 function HeroButtons() {
   return (
     <>
-      <Link href="/placement" className="btn btn-primary flex-1 lg:flex-none lg:px-10">
+      <Link href="/placement" className="btn btn-primary min-h-13 whitespace-nowrap px-2 shadow-lg shadow-gold/25 lg:min-h-11 lg:px-10">
         شروع یادگیری
         <ChevronLeft aria-hidden className="size-4" />
       </Link>
-      <Link href="/courses" className="btn btn-secondary flex-1 lg:flex-none">
-        <CirclePlay aria-hidden className="size-5" />
+      <Link href="/courses" className="btn btn-secondary min-h-13 whitespace-nowrap bg-white/5 px-2 lg:min-h-11 lg:px-6">
+        <CirclePlay aria-hidden className="size-5 shrink-0" />
         معرفی دوره‌ها
       </Link>
     </>
