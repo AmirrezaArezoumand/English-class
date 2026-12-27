@@ -10,10 +10,7 @@ export async function enrollFree(form: FormData) {
     where: { id: String(form.get("courseId")), status: "PUBLISHED", priceRial: 0n },
   });
   if (!course) return;
-  await getDb().enrollment.upsert({
-    where: { userId_courseId: { userId: user.id, courseId: course.id } },
-    update: {},
-    create: { userId: user.id, courseId: course.id },
-  });
+  // Safe against a double click.
+  await getDb().enrollment.createMany({ data: { userId: user.id, courseId: course.id }, skipDuplicates: true });
   redirect(`/courses/${course.slug}`);
 }
