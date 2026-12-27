@@ -1,13 +1,9 @@
 import { ChevronDown } from "lucide-react";
+import { getSetting } from "@/features/content/store";
 
-const questions = [
-  { q: "از چه سطحی می‌توانم شروع کنم؟", a: "از هر سطحی. دوره‌ها از مبتدی تا پیشرفته‌اند و تعیین سطح کمک می‌کند نقطه‌ی شروعت مشخص شود." },
-  { q: "کلاس‌ها آنلاین‌اند یا حضوری؟", a: "هر دو شیوه ارائه می‌شود." },
-  { q: "تعیین سطح هزینه دارد؟", a: "نه، تعیین سطح رایگان است." },
-  { q: "برای ثبت‌نام چه چیزی لازم است؟", a: "فقط شماره موبایل؛ کد ورود برایت ارسال می‌شود." },
-];
-
-export function Faq() {
+export async function Faq() {
+  const questions = (await getSetting("home")).faq.filter(({ q, a }) => q && a);
+  if (questions.length === 0) return null;
   return (
     <section aria-labelledby="faq" className="container-page mt-20">
       <h2 id="faq" className="section-title">پرسش‌های پرتکرار</h2>

@@ -1,12 +1,10 @@
-const steps = [
-  { title: "تعیین سطح", text: "یک متن کوتاه می‌نویسی و بعد مصاحبه‌ی زنده داری تا سطحت مشخص شود." },
-  { title: "انتخاب دوره", text: "دوره یا کلاس زنده‌ی مناسب سطح و هدفت را انتخاب می‌کنی." },
-  { title: "تمرین و کلاس", text: "درس ویدیویی می‌بینی، آزمون و تکلیف انجام می‌دهی و در کلاس حرف می‌زنی." },
-  { title: "گواهی پایان دوره", text: "با کامل‌کردن دوره، گواهی قابل اعتبارسنجی می‌گیری." },
-];
+import { getSetting } from "@/features/content/store";
+
 const numbers = ["۱", "۲", "۳", "۴"];
 
-export function LearningPath() {
+export async function LearningPath() {
+  const steps = (await getSetting("home")).steps.filter((step) => step.title);
+  if (steps.length === 0) return null;
   return (
     <section aria-labelledby="path" className="container-page mt-20">
       <h2 id="path" className="section-title">مسیر یادگیری تو</h2>

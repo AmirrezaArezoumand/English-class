@@ -3,43 +3,47 @@ import Image from "next/image";
 import Link from "next/link";
 import london from "@/assets/images/course-london.jpg";
 import teacher from "@/assets/images/hero-teacher.jpg";
+import { getSetting } from "@/features/content/store";
 
-const benefits = ["تقویت مکالمه و اعتمادبه‌نفس", "افزایش دایره واژگان", "بهبود گرامر به زبان ساده", "آمادگی IELTS و TOEFL"];
+// Icons stay in code; their texts are edited in the admin panel.
+const factIcons = [Globe, Layers, TrendingUp, GraduationCap];
 
-const facts = [
-  { icon: Globe, title: "آنلاین و حضوری", text: "شیوه‌ی کلاس" },
-  { icon: Layers, title: "مبتدی تا پیشرفته", text: "همه‌ی سطح‌ها" },
-  { icon: TrendingUp, title: "تعیین سطح", text: "رایگان" },
-  { icon: GraduationCap, title: "IELTS و TOEFL", text: "آمادگی آزمون" },
-];
-
-export function Hero() {
+export async function Hero() {
+  const home = await getSetting("home");
+  const facts = home.facts.map((fact, i) => ({ ...fact, icon: factIcons[i] })).filter((fact) => fact.title);
+  const benefits = home.benefits.filter(Boolean);
   return (
     // The photo is dark, so the hero keeps the dark palette in both themes.
     <section className="theme-dark relative isolate overflow-hidden bg-bg text-text">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_75%_20%,#4b2580_0%,transparent_70%)]" />
       <div className="absolute left-0 top-0 -z-10 h-[24rem] w-[78%] sm:h-[30rem] sm:w-[60%] lg:h-full lg:w-[44%] [mask-image:linear-gradient(to_right,black_55%,transparent),linear-gradient(to_bottom,black_70%,transparent)] [mask-composite:intersect]">
-        <Image src={teacher} alt="مدرس زبان انگلیسی" fill priority sizes="(min-width: 1024px) 44vw, 78vw" className="object-cover object-[55%_top]" />
+        {home.heroPhotoKey ? (
+          // Served through a signed redirect, which next/image cannot optimise.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/media/hero?v=${encodeURIComponent(home.heroPhotoKey)}`} alt="مدرس زبان انگلیسی" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[55%_top]" />
+        ) : (
+          <Image src={teacher} alt="مدرس زبان انگلیسی" fill priority sizes="(min-width: 1024px) 44vw, 78vw" className="object-cover object-[55%_top]" />
+        )}
       </div>
 
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 pt-8 sm:px-6 lg:grid-cols-[19rem_1fr_minmax(0,30%)] lg:items-center lg:pt-12">
         {/* In right-to-left order: text sits in the middle on desktop, the card on the right. */}
         <div className="order-1 flex min-h-[21rem] w-[62%] flex-col justify-end sm:w-1/2 lg:order-2 lg:min-h-0 lg:w-auto">
-          <p className="mb-4 w-fit rounded-full border border-brand bg-brand/30 px-4 py-1.5 text-xs font-bold sm:text-sm">آموزش حرفه‌ای زبان انگلیسی</p>
+          <p className="mb-4 w-fit rounded-full border border-brand bg-brand/30 px-4 py-1.5 text-xs font-bold sm:text-sm">{home.badge}</p>
           <h1 className="text-[1.75rem] font-black leading-[1.55] sm:text-5xl sm:leading-[1.45] lg:text-[2.5rem] xl:text-6xl xl:leading-[1.4]">
-            انگلیسی را
+            {home.titleLine1}
             <br />
-            حرفه‌ای و کاربردی
+            {home.titleLine2}
             <br />
             <span className="relative inline-block">
-              یاد بگیر
+              {home.titleLine3}
               <svg aria-hidden viewBox="0 0 120 12" preserveAspectRatio="none" className="ribbon absolute -bottom-2 right-0 h-3 w-full" fill="none">
                 <path pathLength={1} d="M118 7C80 2 40 3 3 10" stroke="var(--color-gold)" strokeWidth="4" strokeLinecap="round" />
               </svg>
             </span>
           </h1>
           <p className="mt-5 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
-            آموزش آنلاین و حضوری، از سطح مبتدی تا پیشرفته، با روش‌های مدرن و نتیجه‌محور
+            {home.subtitle}
           </p>
         </div>
 
@@ -56,7 +60,7 @@ export function Hero() {
             </svg>
           </div>
           <div className="bg-surface p-5">
-            <h2 className="text-lg font-extrabold leading-8">از پایه تا مکالمه روان</h2>
+            <h2 className="text-lg font-extrabold leading-8">{home.cardTitle}</h2>
             <ul className="mt-3 space-y-3 text-sm">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-center gap-2.5">
