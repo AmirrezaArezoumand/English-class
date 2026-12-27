@@ -18,7 +18,7 @@ export default async function AdminPage() {
   const groups = [
     { title: "آموزش", links: [["/admin/courses", "دوره‌ها"], ["/admin/classes", "کلاس‌های زنده"], ["/admin/placement", "تعیین سطح"], ["/admin/submissions", "تکالیف", waiting]] },
     { title: "محتوا", links: [["/admin/content", "صفحه‌ی اصلی و صفحه‌ها"], ["/admin/posts", "بلاگ"], ["/admin/resources", "منابع رایگان"], ["/admin/messages", "پیام‌ها", messages]] },
-    { title: "کاربران و فروش", links: [["/admin/users", "کاربران", users], ["/admin/orders", "سفارش‌ها"], ["/admin/discounts", "کدهای تخفیف"]] },
+    { title: "کاربران و فروش", links: [["/admin/users", `کاربران (${toPersianNumber(users)} نفر)`], ["/admin/orders", "سفارش‌ها"], ["/admin/discounts", "کدهای تخفیف"]] },
   ] as const;
 
   return (
