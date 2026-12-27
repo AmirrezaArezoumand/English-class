@@ -32,3 +32,5 @@ erDiagram
 - **لینک جلسه:** فقط برای ثبت‌نام `CONFIRMED`.
 - **آمار صفحه‌ی اصلی:** پیش‌فرض مخفی.
 - **آیتم سفارش:** دقیقاً یکی از `courseId` یا `liveClassId` (در migration با CHECK).
+
+> در فاز ۷ به‌جای جدول‌های `Page` و `Stat`، صفحه‌های ثابت و آمار در `SiteSetting` نگه داشته می‌شوند و شکلشان در `src/features/content/settings.ts` بررسی می‌شود.

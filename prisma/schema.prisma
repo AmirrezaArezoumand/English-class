@@ -387,3 +387,46 @@ model Certificate {
 
   @@unique([userId, courseId])
 }
+
+model Post {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  summary     String
+  body        String
+  coverKey    String?
+  status      PublishStatus @default(DRAFT)
+  // Set the first time the post is published.
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+
+  @@index([status, publishedAt])
+}
+
+model Resource {
+  id          String        @id @default(cuid())
+  title       String
+  description String        @default("")
+  fileKey     String?
+  status      PublishStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+}
+
+// Editable texts of the home, about and contact pages. Shapes are checked in code.
+model SiteSetting {
+  key   String @id
+  value Json
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  message   String
+  ip        String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([ip, createdAt])
+  @@index([phone, createdAt])
+}

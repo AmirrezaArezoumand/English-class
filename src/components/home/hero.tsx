@@ -3,47 +3,51 @@ import Image from "next/image";
 import Link from "next/link";
 import london from "@/assets/images/course-london.jpg";
 import teacher from "@/assets/images/hero-teacher.jpg";
+import { getSetting } from "@/features/content/store";
 
-const benefits = ["تقویت مکالمه و اعتمادبه‌نفس", "افزایش دایره واژگان", "بهبود گرامر به زبان ساده", "آمادگی IELTS و TOEFL"];
+// Icons stay in code; their texts are edited in the admin panel.
+const factIcons = [Globe, Layers, TrendingUp, GraduationCap];
 
-const facts = [
-  { icon: Globe, title: "آنلاین و حضوری", text: "شیوه‌ی کلاس" },
-  { icon: Layers, title: "مبتدی تا پیشرفته", text: "همه‌ی سطح‌ها" },
-  { icon: TrendingUp, title: "تعیین سطح", text: "رایگان" },
-  { icon: GraduationCap, title: "IELTS و TOEFL", text: "آمادگی آزمون" },
-];
-
-export function Hero() {
+export async function Hero() {
+  const home = await getSetting("home");
+  const facts = home.facts.map((fact, i) => ({ ...fact, icon: factIcons[i] })).filter((fact) => fact.title);
+  const benefits = home.benefits.filter(Boolean);
   return (
     // The photo is dark, so the hero keeps the dark palette in both themes.
     <section className="theme-dark relative isolate overflow-hidden bg-bg text-text">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_75%_20%,#4b2580_0%,transparent_70%)]" />
       <div className="absolute left-0 top-0 -z-10 h-[24rem] w-[78%] sm:h-[30rem] sm:w-[60%] lg:h-full lg:w-[44%] [mask-image:linear-gradient(to_right,black_55%,transparent),linear-gradient(to_bottom,black_70%,transparent)] [mask-composite:intersect]">
-        <Image src={teacher} alt="مدرس زبان انگلیسی" fill priority sizes="(min-width: 1024px) 44vw, 78vw" className="object-cover object-[55%_top]" />
+        {home.heroPhotoKey ? (
+          // Served through a signed redirect, which next/image cannot optimise.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/media/hero?v=${encodeURIComponent(home.heroPhotoKey)}`} alt="مدرس زبان انگلیسی" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[55%_top]" />
+        ) : (
+          <Image src={teacher} alt="مدرس زبان انگلیسی" fill priority sizes="(min-width: 1024px) 44vw, 78vw" className="object-cover object-[55%_top]" />
+        )}
       </div>
 
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 pt-8 sm:px-6 lg:grid-cols-[19rem_1fr_minmax(0,30%)] lg:items-center lg:pt-12">
         {/* In right-to-left order: text sits in the middle on desktop, the card on the right. */}
         <div className="order-1 flex min-h-[21rem] w-[62%] flex-col justify-end sm:w-1/2 lg:order-2 lg:min-h-0 lg:w-auto">
-          <p className="mb-4 w-fit rounded-full border border-brand bg-brand/30 px-4 py-1.5 text-xs font-bold sm:text-sm">آموزش حرفه‌ای زبان انگلیسی</p>
+          <p className="mb-4 w-fit rounded-full border border-brand bg-brand/30 px-4 py-1.5 text-xs font-bold sm:text-sm">{home.badge}</p>
           <h1 className="text-[1.75rem] font-black leading-[1.55] sm:text-5xl sm:leading-[1.45] lg:text-[2.5rem] xl:text-6xl xl:leading-[1.4]">
-            انگلیسی را
+            {home.titleLine1}
             <br />
-            حرفه‌ای و کاربردی
+            {home.titleLine2}
             <br />
             <span className="relative inline-block">
-              یاد بگیر
+              {home.titleLine3}
               <svg aria-hidden viewBox="0 0 120 12" preserveAspectRatio="none" className="ribbon absolute -bottom-2 right-0 h-3 w-full" fill="none">
                 <path pathLength={1} d="M118 7C80 2 40 3 3 10" stroke="var(--color-gold)" strokeWidth="4" strokeLinecap="round" />
               </svg>
             </span>
           </h1>
           <p className="mt-5 max-w-md text-sm leading-7 text-muted sm:text-base sm:leading-8">
-            آموزش آنلاین و حضوری، از سطح مبتدی تا پیشرفته، با روش‌های مدرن و نتیجه‌محور
+            {home.subtitle}
           </p>
         </div>
 
-        <div className="order-2 flex flex-wrap gap-3 text-[0.95rem] lg:hidden">
+        <div className="order-2 grid grid-cols-2 gap-2.5 text-[clamp(0.8rem,3.8vw,1rem)] lg:hidden">
           <HeroButtons />
         </div>
 
@@ -56,7 +60,7 @@ export function Hero() {
             </svg>
           </div>
           <div className="bg-surface p-5">
-            <h2 className="text-lg font-extrabold leading-8">از پایه تا مکالمه روان</h2>
+            <h2 className="text-lg font-extrabold leading-8">{home.cardTitle}</h2>
             <ul className="mt-3 space-y-3 text-sm">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-center gap-2.5">
@@ -87,7 +91,7 @@ export function Hero() {
       </ul>
 
       {/* Phone ribbon, traced from the mobile reference. It sits in the flow, between the buttons and the tiles. */}
-      <svg aria-hidden viewBox="3 66 331 56" preserveAspectRatio="none" className="mt-2.5 block aspect-[331/56] w-full sm:hidden">
+      <svg aria-hidden viewBox="3 66 331 56" preserveAspectRatio="none" className="mt-1 block aspect-[331/56] w-full sm:hidden">
         <path className="page-fill" d="M3 99C28 110 60 118.7 98 118.7C200 118.7 250 102 292 102C305 102 320 104 334 108V123H3Z" />
         <path d="M3 70C30 93 70 113.5 115 113.5C190 113.5 230 74.5 288 74.5C305 74.5 320 79 334 86V108C320 104 305 102 292 102C250 102 200 118.7 98 118.7C60 118.7 28 110 3 99Z" fill="#3b225f" />
         <path d="M3 70C30 93 70 113.5 115 113.5C190 113.5 230 74.5 288 74.5C305 74.5 320 79 334 86" fill="none" stroke="var(--color-gold)" strokeWidth="1.5" strokeOpacity="0.75" vectorEffect="non-scaling-stroke" />
@@ -106,12 +110,12 @@ export function Hero() {
 function HeroButtons() {
   return (
     <>
-      <Link href="/placement" className="btn btn-primary flex-1 lg:flex-none lg:px-10">
+      <Link href="/placement" className="btn btn-primary min-h-13 whitespace-nowrap px-2 shadow-lg shadow-gold/25 lg:min-h-11 lg:px-10">
         شروع یادگیری
         <ChevronLeft aria-hidden className="size-4" />
       </Link>
-      <Link href="/courses" className="btn btn-secondary flex-1 lg:flex-none">
-        <CirclePlay aria-hidden className="size-5" />
+      <Link href="/courses" className="btn btn-secondary min-h-13 whitespace-nowrap bg-white/5 px-2 lg:min-h-11 lg:px-6">
+        <CirclePlay aria-hidden className="size-5 shrink-0" />
         معرفی دوره‌ها
       </Link>
     </>

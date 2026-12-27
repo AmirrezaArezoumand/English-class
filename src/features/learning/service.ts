@@ -32,7 +32,8 @@ export async function savePosition(db: Db, input: { userId: string; lessonId: st
 
 export async function markComplete(db: Db, userId: string, lessonId: string) {
   if (!(await enrolledLesson(db, userId, lessonId))) return false;
-  await db.lessonProgress.upsert({ where: { userId_lessonId: { userId, lessonId } }, update: {}, create: { userId, lessonId } });
+  // createMany with skipDuplicates is safe when two requests arrive together; an empty upsert is not.
+  await db.lessonProgress.createMany({ data: { userId, lessonId }, skipDuplicates: true });
   await db.lessonProgress.updateMany({ where: { userId, lessonId, completedAt: null }, data: { completedAt: new Date() } });
   return true;
 }
@@ -105,9 +106,9 @@ export async function issueCertificate(db: Db, input: { userId: string; courseId
   const course = await db.course.findUniqueOrThrow({ where: { id: courseId } });
   await db.user.update({ where: { id: userId }, data: { fullName } });
   // Two quick clicks end up with the same certificate.
-  return db.certificate.upsert({
-    where,
-    update: {},
-    create: { userId, courseId, fullName, courseTitle: course.title, code: certificateCode(randomInt) },
+  await db.certificate.createMany({
+    data: { userId, courseId, fullName, courseTitle: course.title, code: certificateCode(randomInt) },
+    skipDuplicates: true,
   });
+  return db.certificate.findUnique({ where });
 }

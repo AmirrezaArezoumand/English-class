@@ -6,6 +6,18 @@ export const PART_SIZE = 10 * MB;
 export const UPLOAD_KINDS = {
   video: { types: { "video/mp4": "mp4" }, maxBytes: 2048 * MB },
   cover: { types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, maxBytes: 5 * MB },
+  post: { types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, maxBytes: 5 * MB },
+  hero: { types: { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }, maxBytes: 5 * MB },
+  resource: {
+    types: {
+      "application/pdf": "pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+      "application/zip": "zip",
+      "application/x-zip-compressed": "zip",
+      "audio/mpeg": "mp3",
+    },
+    maxBytes: 100 * MB,
+  },
   submission: {
     types: {
       "application/pdf": "pdf",
