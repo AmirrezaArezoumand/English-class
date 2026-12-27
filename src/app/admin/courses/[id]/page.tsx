@@ -59,6 +59,7 @@ export default async function EditCoursePage({ params }: { params: Promise<{ id:
                 </div>
                 <div className="flex flex-wrap items-start gap-3">
                   <FileUpload kind="video" id={lesson.id} label={lesson.videoKey ? "تعویض ویدیو" : "آپلود ویدیو (MP4)"} />
+                  <Link href={`/admin/lessons/${lesson.id}`} className="btn btn-secondary text-sm">آزمون و تکلیف</Link>
                   {lesson.videoKey && <Link href={`/panel/learn/${course.slug}/${lesson.id}`} className="btn btn-secondary text-sm">پخش</Link>}
                   <details className="text-sm">
                     <summary className="min-h-11 cursor-pointer content-center">حذف</summary>

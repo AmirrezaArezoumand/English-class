@@ -71,16 +71,26 @@ export async function addLesson(form: FormData) {
 
 export async function deleteLesson(form: FormData) {
   await requireRole("ADMIN");
-  const lesson = await getDb().lesson.delete({ where: { id: id.parse(form.get("lessonId")) } });
-  await removeFiles([lesson.videoKey]);
+  const lessonId = id.parse(form.get("lessonId"));
+  const submitted = await submissionFiles({ lessonId });
+  const lesson = await getDb().lesson.delete({ where: { id: lessonId } });
+  await removeFiles([lesson.videoKey, ...submitted]);
   done();
 }
 
 export async function deleteChapter(form: FormData) {
   await requireRole("ADMIN");
-  const chapter = await getDb().chapter.delete({ where: { id: id.parse(form.get("chapterId")) }, include: { lessons: true } });
-  await removeFiles(chapter.lessons.map((lesson) => lesson.videoKey));
+  const chapterId = id.parse(form.get("chapterId"));
+  const submitted = await submissionFiles({ lesson: { chapterId } });
+  const chapter = await getDb().chapter.delete({ where: { id: chapterId }, include: { lessons: true } });
+  await removeFiles([...chapter.lessons.map((lesson) => lesson.videoKey), ...submitted]);
   done();
+}
+
+/** Read before deleting: the database rows disappear with the lesson. */
+async function submissionFiles(assignment: { lessonId: string } | { lesson: { chapterId: string } }) {
+  const rows = await getDb().submission.findMany({ where: { assignment }, select: { fileKey: true } });
+  return rows.map((row) => row.fileKey);
 }
 
 /** Manual access, until online payment arrives. */
