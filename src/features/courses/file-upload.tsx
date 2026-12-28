@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toPersianNumber } from "@/lib/format";
+import { compressImage, IMAGE_MAX_SIDE } from "./image";
 import { PART_SIZE, type UploadKind, UPLOAD_KINDS } from "./rules";
 import { cancelUpload, finishUpload, startUpload } from "./upload-actions";
 
@@ -10,12 +11,13 @@ export function FileUpload({ kind, id, label }: { kind: Exclude<UploadKind, "sub
   const [busy, setBusy] = useState(false);
 
   async function upload(input: HTMLInputElement) {
-    const file = input.files?.[0];
-    if (!file) return;
+    const chosen = input.files?.[0];
+    if (!chosen) return;
     setBusy(true);
     setStatus("در حال آماده‌سازی…");
     let started: Awaited<ReturnType<typeof startUpload>> = null;
     try {
+      const file = kind === "cover" || kind === "post" || kind === "hero" ? await compressImage(chosen, IMAGE_MAX_SIDE[kind]) : chosen;
       started = await startUpload({ kind, id }, file.type, file.size);
       if (!started) {
         setStatus("نوع یا حجم فایل مجاز نیست.");
