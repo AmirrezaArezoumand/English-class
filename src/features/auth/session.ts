@@ -11,6 +11,7 @@ const COOKIE = "session";
 export async function createSession(userId: string) {
   const token = newToken();
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
+  await getDb().session.deleteMany({ where: { expiresAt: { lt: new Date() } } });
   await getDb().session.create({ data: { userId, tokenHash: hashToken(token), expiresAt } });
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,

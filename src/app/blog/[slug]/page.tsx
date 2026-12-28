@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/features/auth/session";
 import { RichText } from "@/features/content/rich-text";
 import { getDb } from "@/lib/db";
 import { formatDay } from "@/lib/jalali";
+import { JsonLd } from "@/components/json-ld";
+import { appOrigin } from "@/lib/origin";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,6 +26,7 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   return (
     <article className="container-page max-w-3xl space-y-6 py-12">
+      <JsonLd data={{ "@type": "BlogPosting", headline: post.title, description: post.summary, inLanguage: "fa", datePublished: post.publishedAt?.toISOString(), url: `${appOrigin()}/blog/${encodeURIComponent(post.slug)}` }} />
       <Link href="/blog" className="text-sm text-muted underline">بلاگ آموزشی</Link>
       <h1 className="text-3xl font-black leading-[1.6]">{post.title}</h1>
       {post.status !== "PUBLISHED" && <p className="font-bold text-accent">پیش‌نمایش: این مطلب منتشر نشده است.</p>}

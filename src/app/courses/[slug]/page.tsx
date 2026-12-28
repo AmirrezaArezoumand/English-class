@@ -7,6 +7,9 @@ import { enrollFree } from "@/features/courses/actions";
 import { outline, priceLabel } from "@/features/courses/labels";
 import { canWatch } from "@/features/courses/rules";
 import { getDb } from "@/lib/db";
+import { JsonLd } from "@/components/json-ld";
+import { site } from "@/config/site";
+import { appOrigin } from "@/lib/origin";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,6 +36,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <div className="container-page space-y-8 py-12">
+      <JsonLd data={{ "@type": "Course", name: course.title, description: course.summary, inLanguage: "fa", provider: { "@type": "Organization", name: site.name, url: appOrigin() } }} />
       <header className="card space-y-3 p-6">
         <p className="w-fit rounded-full bg-gold px-3 py-0.5 text-xs font-bold text-ink">{course.level} · {course.topic}</p>
         <h1 className="text-3xl font-black leading-[1.6]">{course.title}</h1>

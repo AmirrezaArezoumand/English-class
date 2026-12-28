@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { ChevronLeft, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { toPersianNumber } from "@/lib/format";
 import { sampleCourses } from "@/lib/sample-courses";
 
 async function publishedCourses() {
+  await connection(); // not while the image is being built
   try {
     return await getDb().course.findMany({ where: { status: "PUBLISHED" }, orderBy: { createdAt: "desc" }, take: 4 });
   } catch (error) {

@@ -8,9 +8,10 @@ const script = `try{if(localStorage.getItem("theme")==="light")document.document
  * (error and not-found pages) it is inert, which avoids React's script-tag warning.
  * See Next.js docs: guides/preventing-flash-before-hydration.
  */
-export function ThemeScript() {
+export function ThemeScript({ nonce }: { nonce?: string }) {
   return (
     <script
+      nonce={nonce}
       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
       suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: script }}
