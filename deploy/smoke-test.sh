@@ -47,5 +47,7 @@ grep -qi "strict-transport-security" <<<"$headers"
 # Certificate PDFs read these fonts from disk.
 compose exec -T app test -f src/features/learning/fonts/Vazirmatn-Regular.ttf
 # The maintenance image can reach the database.
-compose run --rm -T migrate npm run -s make-admin -- 09121234567 | grep -q "No user with"
+# (it exits with an error here because nobody has signed up)
+output=$(compose run --rm -T migrate npm run -s make-admin -- 09121234567 || true)
+grep -q "No user with" <<<"$output"
 echo "smoke test passed"
