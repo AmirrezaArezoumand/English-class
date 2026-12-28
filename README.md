@@ -1,87 +1,192 @@
-# English class
+<div align="center">
 
-> «English class» نام موقت مخزن است. نام نمایشی سایت فعلاً «English with AREZ» است و نام نهایی بعداً اعلام می‌شود.
+# English with AREZ
 
-پلتفرم فارسی و راست‌چین آموزش زبان انگلیسی: دوره‌ی ویدیویی، کلاس زنده، تعیین سطح، بلاگ و منابع رایگان.
+**Learn • Practice • Grow**
 
-## وضعیت
+پلتفرم فارسی و راست‌چین آموزش زبان انگلیسی<br>
+A Persian-first (RTL) platform for teaching English
 
-همه‌ی فازهای کدنویسی تأیید شده‌اند. سایت هنوز منتشر نشده است؛ راهنما: [استقرار](docs/05-deploy.md). تا وقتی دوره‌ای منتشر نشده، صفحه‌ی اصلی کارت‌های نمونه نشان می‌دهد.
+[![CI](https://github.com/AmirrezaArezoumand/English-class/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirrezaArezoumand/English-class/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-20232a?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169e1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ed?logo=docker&logoColor=white)
 
-## اجرا
+<img src="docs/screenshots/home-desktop.jpg" alt="صفحه‌ی اصلی در دسکتاپ" width="100%">
 
-پیش‌نیاز: Node.js 24 (حداقل 22.18) و PostgreSQL 16 (نصب‌شده، یا با Docker).
+<img src="docs/screenshots/home-mobile.jpg" alt="صفحه‌ی اصلی در موبایل، حالت تیره" width="30%">&nbsp;
+<img src="docs/screenshots/home-mobile-light.jpg" alt="صفحه‌ی اصلی در موبایل، حالت روشن" width="30%">&nbsp;
+<img src="docs/screenshots/course-mobile.jpg" alt="صفحه‌ی دوره در موبایل" width="30%">
+
+<sub>عکس‌ها با داده‌ی نمونه گرفته شده‌اند و تصویر مدرس موقتی است.</sub>
+
+</div>
+
+<div dir="rtl">
+
+> **وضعیت:** کدنویسی کامل است، ولی سایت هنوز روی سرور منتشر نشده. «English class» نام موقت مخزن و «English with AREZ» نام موقت سایت است.
+
+## امکانات
+
+| برای زبان‌آموز | برای مدیر سایت |
+|---|---|
+| دوره‌ی ویدیویی با ادامه از همان‌جا | ساخت دوره، فصل و درس و آپلود ویدیو |
+| آزمون، تکلیف و درصد پیشرفت | طراحی آزمون و تصحیح تکلیف |
+| گواهی PDF با صفحه‌ی اعتبارسنجی | کلاس زنده و زمان‌بندی تعیین سطح |
+| کلاس زنده و رزرو تعیین سطح | کد تخفیف و سفارش‌ها |
+| خرید دوره با درگاه پرداخت | ویرایش صفحه‌ی اصلی، بلاگ و منابع |
+| بلاگ و منابع رایگان | مدیریت کاربران و پیام‌ها |
+
+- ورود بدون رمز، با کد پیامکی
+- تاریخ شمسی، ساعت تهران و اعداد فارسی
+- حالت تیره و روشن، طراحی موبایل‌محور با نوار پایین
+
+<div align="center">
+<img src="docs/screenshots/admin.jpg" alt="پنل مدیریت" width="80%">
+</div>
+
+## فناوری‌ها
+
+| بخش | ابزار |
+|---|---|
+| برنامه | Next.js (App Router)، React، TypeScript |
+| ظاهر | Tailwind CSS، فونت وزیرمتن |
+| داده | PostgreSQL، Prisma، اعتبارسنجی با Zod |
+| فایل و ویدیو | فضای سازگار با S3 |
+| پیامک | کاوه‌نگار یا SMS.ir |
+| پرداخت | زرین‌پال |
+| استقرار | Docker Compose، Caddy |
+
+## شروع سریع
+
+پیش‌نیاز: Node.js نسخه‌ی 22.18 یا بالاتر (پیشنهاد: 24) و PostgreSQL 16.
+
+<div dir="ltr">
 
 ```bash
-cp .env.example .env      # در ویندوز: copy .env.example .env
-# مقدار AUTH_SECRET را در .env پر کنید (دستور ساختش همان‌جا نوشته شده)
-docker compose up -d      # PostgreSQL و یک فضای S3 آزمایشی
+git clone https://github.com/AmirrezaArezoumand/English-class.git
+cd English-class
+cp .env.example .env          # DATABASE_URL and AUTH_SECRET must be set
 npm ci
 npm run db:migrate
-npm run storage:setup     # ساخت باکت و تنظیم CORS (یک‌بار)
-npm run dev               # http://localhost:3000
+npm run dev                   # http://localhost:3000
 ```
 
-**ورود:** در توسعه (`SMS_PROVIDER="console"`) کد در همان ترمینال `npm run dev` چاپ می‌شود و در production ارسال کد
-عمداً خطا می‌دهد. برای پیامک واقعی `kavenegar` یا `smsir` و کلیدهای آن را تنظیم کنید. هیچ‌کدام هنوز با حساب واقعی آزمایش نشده‌اند.
+</div>
 
-**ادمین:** یک‌بار وارد سایت شوید و بعد:
+`AUTH_SECRET` را با این دستور بسازید:
+
+<div dir="ltr">
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+</div>
+
+اگر Docker دارید، `docker compose up -d` پایگاه داده و فضای S3 آزمایشی را بالا می‌آورد.
+بدون Docker، PostgreSQL را نصب کنید. برای امتحان آپلود هم (با Python) این دو دستور را در یک ترمینال جدا بزنید:
+
+<div dir="ltr">
+
+```bash
+pip install "moto[server]"
+moto_server -p 9000
+```
+
+</div>
+
+سپس یک‌بار `npm run storage:setup` را اجرا کنید.
+
+**ورود و پنل مدیریت:** در حالت توسعه، کد ورود در ترمینال چاپ می‌شود. پس از اولین ورود:
+
+<div dir="ltr">
 
 ```bash
 npm run make-admin -- 09121234567
 ```
 
-**ویدیو و تصویر:** فایل‌ها مستقیم از مرورگر به فضای S3 آپلود می‌شوند (ویدیو MP4 تا ۲ گیگابایت، تصویر تا ۵ مگابایت). عکس‌ها پیش از آپلود
-در مرورگر خودکار کوچک (ضلع بزرگ تا ۱۶۰۰ پیکسل) و WebP می‌شوند.
-فضای آزمایشی داخل `compose.yaml` فایل‌ها را در حافظه نگه می‌دارد و با راه‌اندازی دوباره پاک می‌شوند
-(بعد از آن دوباره `npm run storage:setup` را اجرا کنید). برای استفاده‌ی واقعی مقدارهای `S3_*` سرویس‌دهنده‌ی
-ایرانی را در `.env` بگذارید و `APP_ORIGIN` را برابر نشانی سایت قرار دهید. CORS باکت باید هدر `ETag` را در دسترس مرورگر بگذارد.
+</div>
 
-**ساخت دوره:** «پنل من» ← «مدیریت» ← دوره‌ها. ادمین می‌تواند دسترسی دوره‌ی پولی را دستی هم بدهد.
+## تنظیمات
 
-**پرداخت:** پیش‌فرض `PAYMENT_PROVIDER="mock"` است: یک صفحه‌ی درگاه ساختگی که پولی نمی‌گیرد و در production کار نمی‌کند.
-برای زرین‌پال مقدار را `zarinpal` بگذارید، `ZARINPAL_MERCHANT_ID` را وارد کنید (برای محیط آزمایشی `ZARINPAL_SANDBOX="true"`)
-و `APP_ORIGIN` را برابر نشانی سایت قرار دهید. کدهای تخفیف و سفارش‌ها در «پنل ادمین» هستند. اگر خریدار از درگاه برنگشت،
-با دکمه‌ی «بررسی دوباره» در سفارش‌ها وضعیت را از درگاه بپرسید. درگاه زرین‌پال هنوز با حساب واقعی آزمایش نشده است.
+همه‌ی تنظیمات در `.env` است؛ نمونه‌ی کامل در [`.env.example`](.env.example).
 
-**کلاس زنده:** در «مدیریت ← کلاس‌های زنده» کلاس را با تاریخ شمسی، ساعت تهران، ظرفیت، قیمت و لینک جلسه (فقط https) بسازید
-و وضعیت را «منتشرشده» کنید. لینک را فقط ثبت‌نام‌شده‌ها در «پنل من» می‌بینند. برای لغو، کلاس را «بایگانی» کنید.
-ثبت‌نام پولی ۲۰ دقیقه جا نگه می‌دارد؛ پرداختی که بعد از پر شدن ظرفیت برسد در سفارش‌ها علامت می‌خورد.
+| متغیر | کاربرد |
+|---|---|
+| `DATABASE_URL` | نشانی PostgreSQL |
+| `AUTH_SECRET` | کلید محرمانه، دست‌کم ۳۲ نویسه |
+| `APP_ORIGIN` | نشانی عمومی سایت |
+| `SMS_PROVIDER` | `console` (فقط توسعه)، `kavenegar` یا `smsir` |
+| `S3_*` | فضای ذخیره‌سازی فایل و ویدیو |
+| `PAYMENT_PROVIDER` | `mock` (فقط توسعه) یا `zarinpal` |
 
-**تعیین سطح:** در «مدیریت ← تعیین سطح» زمان مصاحبه اضافه کنید. زبان‌آموز متن انگلیسی می‌نویسد، وقت رزرو می‌کند
-و نتیجه‌ای که شما ثبت می‌کنید در پنلش دیده می‌شود.
+## دستورها
 
-**آزمون و تکلیف:** در صفحه‌ی ویرایش دوره، کنار هر درس «آزمون و تکلیف» را بزنید. سؤال‌ها چهارگزینه‌ای‌اند (دست‌کم دو گزینه)
-و نمره‌ی قبولی پیش‌فرض ۷۰ است. تکلیف متنی یا فایل (PDF، Word، عکس، صدا تا ۲۰ مگابایت) است و در «مدیریت ← تکالیف» تصحیح می‌شود.
+| دستور | کار |
+|---|---|
+| `npm run dev` | اجرای توسعه |
+| `npm run build` | ساخت نسخه‌ی production |
+| `npm test` | تست‌ها (تست‌های پایگاه داده با `TEST_DATABASE_URL`) |
+| `npm run typecheck` | بررسی تایپ‌ها |
+| `npm run db:migrate` | اعمال تغییرات پایگاه داده |
 
-**پیشرفت و گواهی:** درس با دیدن ۹۰٪ ویدیو یا دکمه‌ی «این درس را تمام کردم» کامل می‌شود. وقتی همه‌ی درس‌ها کامل و همه‌ی آزمون‌ها قبول شدند،
-زبان‌آموز گواهی PDF می‌گیرد. اعتبار آن در `/verify` بررسی می‌شود. نشانی چاپ‌شده روی گواهی از `APP_ORIGIN` می‌آید؛
-پیش از انتشار، آن را دامنه‌ی واقعی بگذارید.
+## استقرار
 
-**محتوای سایت:** در «مدیریت ← صفحه‌ی اصلی و صفحه‌ها» متن‌های صفحه‌ی اصلی، عکس مدرس، آمار، پرسش‌ها، «درباره من» و راه‌های تماس
-ویرایش می‌شوند. آمار تا وقتی «نمایش» آن را نزنید دیده نمی‌شود. بلاگ، منابع رایگان (تا ۱۰۰ مگابایت)، پیام‌ها و کاربران هم بخش خودشان را دارند.
-نام سایت و منوها در `src/config/site.ts` هستند. تا وقتی دوره‌ای منتشر نشده، صفحه‌ی اصلی کارت‌های نمونه نشان می‌دهد.
+روی یک سرور لینوکسی، با HTTPS خودکار و پشتیبان روزانه‌ی پایگاه داده. راهنمای کامل: **[docs/05-deploy.md](docs/05-deploy.md)**
 
-**تست:** `npm test` و `npm run typecheck`. تست‌های پایگاه داده فقط با `TEST_DATABASE_URL`
-اجرا می‌شوند و داده‌ی کدها را پاک می‌کنند؛ یک پایگاه داده‌ی جداگانه بدهید.
-تست فضای ذخیره‌سازی فقط با `TEST_S3_ENDPOINT` اجرا می‌شود.
+<div dir="ltr">
 
-**استقرار:** [docs/05-deploy.md](docs/05-deploy.md). پراکسی جلوی برنامه باید هدر `X-Forwarded-For` را تنظیم کند (Caddy این کار را می‌کند)؛ محدودیت IP به آن تکیه دارد.
+```bash
+cp deploy/env.example .env.production   # fill in every value
+docker compose -f compose.prod.yaml --env-file .env.production up -d --build
+```
+
+</div>
+
+## ساختار پروژه
+
+<div dir="ltr">
+
+```text
+src/app          pages and routes
+src/features     auth, courses, payments, live, placement, learning, content
+src/services     sms, storage, payment (swappable adapters)
+src/components   shared UI
+prisma           schema and migrations
+deploy           Caddy, backup and smoke test
+```
+
+</div>
+
+## امنیت
+
+- بررسی نقش در سمت سرور برای همه‌ی عملیات محافظت‌شده
+- محدودیت تعداد برای کد ورود و فرم تماس
+- CSP با nonce و هدرهای محافظتی
+- ویدیو و تکلیف با لینک موقت و امضاشده
+- رمزها و کلیدها هرگز در مخزن قرار نمی‌گیرند
+
+## هنوز آزمایش نشده
+
+ارسال پیامک با حساب واقعی، فضای S3 ایرانی، درگاه زرین‌پال با حساب واقعی و اجرا روی دامنه‌ی واقعی.
 
 ## مستندات
 
 | سند | موضوع |
 |---|---|
 | [ریسک‌ها](docs/00-risks.md) | استقرار، پرداخت، پیامک |
-| [معماری](docs/01-architecture.md) | استک، ساختار پوشه‌ها، تصمیم‌ها |
+| [معماری](docs/01-architecture.md) | استک و تصمیم‌ها |
 | [مدل داده](docs/02-data-model.md) | موجودیت‌ها و قواعد |
 | [نقشه‌ی صفحات](docs/03-sitemap.md) | مسیرها و دسترسی‌ها |
 | [نقشه‌ی راه](docs/04-roadmap.md) | فازها و خلاصه‌ی وضعیت |
-| [استقرار](docs/05-deploy.md) | نصب روی سرور، پشتیبان‌گیری |
+| [استقرار](docs/05-deploy.md) | نصب روی سرور |
+| [راهنمای استفاده](docs/06-usage.md) | دوره، کلاس، پرداخت، گواهی و محتوا |
 
 ## روش کار با Git
 
-- `main` همیشه پایدار است.
-- هر فاز روی شاخه‌ی جدا (`docs/…` یا `feat/…`) ساخته و پس از تأیید ادغام می‌شود.
-- پیام کامیت‌ها به سبک [Conventional Commits](https://www.conventionalcommits.org) است.
-- رمز، کلید API و فایل `.env` هرگز کامیت نمی‌شود.
+`main` همیشه پایدار است. هر کار روی شاخه‌ی جدا انجام و پس از تأیید ادغام می‌شود. پیام کامیت‌ها به سبک [Conventional Commits](https://www.conventionalcommits.org) است.
+
+</div>
