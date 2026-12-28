@@ -4,8 +4,22 @@ import { z } from "zod";
 const schema = z.object({
   DATABASE_URL: z.string().min(1),
   AUTH_SECRET: z.string().min(32),
-  SMS_PROVIDER: z.enum(["console"]).default("console"),
 });
+
+const smsSchema = z.discriminatedUnion("SMS_PROVIDER", [
+  z.object({ SMS_PROVIDER: z.literal("console") }),
+  z.object({ SMS_PROVIDER: z.literal("kavenegar"), KAVENEGAR_API_KEY: z.string().min(1), KAVENEGAR_TEMPLATE: z.string().min(1) }),
+  z.object({
+    SMS_PROVIDER: z.literal("smsir"),
+    SMSIR_API_KEY: z.string().min(1),
+    SMSIR_TEMPLATE_ID: z.coerce.number().int().positive(),
+    SMSIR_PARAMETER: z.string().min(1).default("Code"),
+  }),
+]);
+
+export function getSmsEnv() {
+  return smsSchema.parse({ ...process.env, SMS_PROVIDER: process.env.SMS_PROVIDER || "console" });
+}
 
 const storageSchema = z.object({
   S3_ENDPOINT: z.url(),

@@ -1,9 +1,8 @@
 import "server-only";
-import { getEnv } from "@/lib/env";
+import { getSmsEnv } from "@/lib/env";
+import { kavenegar, smsir, type SmsProvider } from "./providers";
 
-export interface SmsProvider {
-  sendOtp(phone: string, code: string): Promise<void>;
-}
+export type { SmsProvider };
 
 /** Development only: prints the code in the server terminal. */
 const consoleProvider: SmsProvider = {
@@ -16,6 +15,8 @@ const consoleProvider: SmsProvider = {
 };
 
 export function getSmsProvider(): SmsProvider {
-  getEnv();
+  const env = getSmsEnv();
+  if (env.SMS_PROVIDER === "kavenegar") return kavenegar({ apiKey: env.KAVENEGAR_API_KEY, template: env.KAVENEGAR_TEMPLATE });
+  if (env.SMS_PROVIDER === "smsir") return smsir({ apiKey: env.SMSIR_API_KEY, templateId: env.SMSIR_TEMPLATE_ID, parameter: env.SMSIR_PARAMETER });
   return consoleProvider;
 }
