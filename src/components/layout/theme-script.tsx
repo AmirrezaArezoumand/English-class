@@ -1,7 +1,9 @@
 "use client";
 
-// Runs before first paint so the saved theme never flashes. Dark is the default.
-const script = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+import { appearances } from "./appearance";
+
+// Keep the previous light preference. Legacy "dark" uses the new blue default.
+const script = `try{const t=localStorage.getItem("theme");if(${JSON.stringify(appearances)}.includes(t))document.documentElement.dataset.theme=t}catch(e){}`;
 
 /**
  * Executable only in the server's HTML. When React renders it again in the browser

@@ -27,17 +27,17 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#1A0B2E" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#001b45" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const signedIn = Boolean(await getCurrentUser());
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="fa" dir="rtl" data-theme="dark" data-scroll-behavior="smooth" className={vazirmatn.variable} suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme="blue" data-scroll-behavior="smooth" className={vazirmatn.variable} suppressHydrationWarning>
       <head>
         <ThemeScript nonce={nonce} />
       </head>
-      <body className="font-sans antialiased pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <body className="font-sans antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 btn-primary rounded-full focus:px-4 focus:py-2">
           رفتن به محتوای اصلی
         </a>

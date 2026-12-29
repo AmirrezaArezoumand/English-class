@@ -1,24 +1,46 @@
+import { ArrowLeft, Check, MoveRight } from "lucide-react";
+import Link from "next/link";
+import { site } from "@/config/site";
 import { getSetting } from "@/features/content/store";
-
-const numbers = ["۱", "۲", "۳", "۴"];
+import styles from "./Home.module.css";
 
 export async function LearningPath() {
-  const steps = (await getSetting("home")).steps.filter((step) => step.title);
-  if (steps.length === 0) return null;
+  const { steps, cardTitle, benefits } = await getSetting("home");
+  const path = steps.filter(({ title }) => title);
   return (
-    <section aria-labelledby="path" className="container-page mt-20">
-      <h2 id="path" className="section-title">مسیر یادگیری تو</h2>
-      <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, index) => (
-          <li key={step.title} className="card relative p-5">
-            <span aria-hidden className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-brand to-ink text-xl font-black text-gold ring-1 ring-gold/50">
-              {numbers[index]}
-            </span>
-            <h3 className="mt-4 font-extrabold">{step.title}</h3>
-            <p className="mt-2 text-sm leading-7 text-muted">{step.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+    <div className={styles.lower}>
+      {path.length > 0 && (
+        <section className={styles.path} aria-labelledby="path">
+          <h2 className={styles.title} id="path">مسیر یادگیری شما</h2>
+          <ol>
+            {path.map(({ title, text }, index) => (
+              <li key={index}>
+                <details name="steps">
+                  <summary>
+                    <span className={styles.medal}>
+                      <span className={styles.icon} aria-hidden style={{ "--tile": index } as React.CSSProperties} />
+                    </span>
+                    {title}
+                  </summary>
+                  <p>{text}</p>
+                </details>
+                {index < path.length - 1 && <span className={styles.trail}><MoveRight aria-hidden /></span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <section className={styles.why} aria-labelledby="why">
+        <h2 id="why">
+          {cardTitle === `چرا ${site.name}؟`
+            ? <>چرا <bdi dir="ltr">English<span>Pro</span></bdi> ؟</>
+            : cardTitle}
+        </h2>
+        <ul>
+          {benefits.filter(Boolean).map((text, i) => <li key={i}><Check strokeWidth={5} aria-hidden />{text}</li>)}
+        </ul>
+        <Link className={styles.cta} href="/about">بیشتر بدانید <ArrowLeft aria-hidden strokeWidth={3} /></Link>
+      </section>
+    </div>
   );
 }

@@ -7,10 +7,29 @@ import { takenSeats } from "@/features/live/seats";
 import { getDb } from "@/lib/db";
 import { toPersianNumber } from "@/lib/format";
 import { formatDay, formatTime } from "@/lib/jalali";
+import { isShowcase } from "@/lib/showcase";
+import { showcaseLessons } from "@/lib/showcase-lessons";
 
 export const metadata: Metadata = { title: "برنامه‌ی کلاس‌ها" };
 
 export default async function ClassesPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (isShowcase) {
+    return (
+      <div className="container-page max-w-3xl space-y-5 py-12">
+        <h1 className="section-title">برنامهٔ کلاس‌ها</h1>
+        <p className="text-muted">این برنامه نمونه است. ثبت‌نام کلاس در نسخهٔ نمایشی فعال نیست.</p>
+        {showcaseLessons.map(({ slug, title, time }) => (
+          <section key={slug} className="card flex flex-wrap items-center justify-between gap-4 p-5">
+            <div>
+              <p className="text-sm text-accent">{time} به وقت تهران</p>
+              <h2 className="mt-2 font-extrabold">{title}</h2>
+            </div>
+            <Link href={`/blog/${slug}`} className="btn btn-primary">مطالعه درس</Link>
+          </section>
+        ))}
+      </div>
+    );
+  }
   const { error } = await searchParams;
   const user = await getCurrentUser();
   const now = new Date();

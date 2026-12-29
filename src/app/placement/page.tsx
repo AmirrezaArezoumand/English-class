@@ -6,11 +6,14 @@ import { WRITING_MAX } from "@/features/placement/booking";
 import { PlacementResult } from "@/features/placement/result";
 import { getDb } from "@/lib/db";
 import { formatWhen } from "@/lib/jalali";
+import { isShowcase } from "@/lib/showcase";
+import { ShowcaseQuiz } from "./showcase-quiz";
 import { WritingForm } from "./writing-form";
 
 export const metadata: Metadata = { title: "تعیین سطح" };
 
 export default async function PlacementPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (isShowcase) return <ShowcaseQuiz />;
   const { error } = await searchParams;
   const user = await getCurrentUser();
   const request = user

@@ -45,11 +45,11 @@ export default async function ContentPage() {
       <ActionForm action={saveHome} submit="ذخیره‌ی صفحه‌ی اصلی">
         <Group title="بخش بالای صفحه">
           <Field name="badge" label="برچسب بالای تیتر" value={home.badge} max={60} />
-          <Field name="titleLine1" label="تیتر، سطر اول" value={home.titleLine1} max={30} />
-          <Field name="titleLine2" label="تیتر، سطر دوم" value={home.titleLine2} max={30} />
-          <Field name="titleLine3" label="تیتر، سطر سوم (با خط طلایی)" value={home.titleLine3} max={30} />
+          <Field name="titleLine1" label="ابتدای تیتر" value={home.titleLine1} max={30} />
+          <Field name="titleLine2" label="بخش رنگی تیتر" value={home.titleLine2} max={30} />
+          <Field name="titleLine3" label="انتهای تیتر" value={home.titleLine3} max={30} />
           <Field name="subtitle" label="توضیح زیر تیتر" value={home.subtitle} max={200} rows={2} />
-          <Field name="cardTitle" label="عنوان کارت کناری (دسکتاپ)" value={home.cardTitle} max={60} />
+          <Field name="cardTitle" label="عنوان کارت معرفی" value={home.cardTitle} max={60} />
           {slots(4).map((i) => <Field key={i} name={`benefit${i}`} label={`مورد ${n(i)} کارت`} value={home.benefits[i]} max={60} />)}
         </Group>
         <Group title="چهار ویژگی زیر بخش بالا">

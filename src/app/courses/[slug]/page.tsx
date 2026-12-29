@@ -6,7 +6,10 @@ import { getCurrentUser } from "@/features/auth/session";
 import { enrollFree } from "@/features/courses/actions";
 import { outline, priceLabel } from "@/features/courses/labels";
 import { canWatch } from "@/features/courses/rules";
+import { SampleCourseDetail } from "@/features/courses/sample-course";
 import { getDb } from "@/lib/db";
+import { sampleCourses } from "@/lib/sample-courses";
+import { isShowcase } from "@/lib/showcase";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/config/site";
 import { appOrigin } from "@/lib/origin";
@@ -25,12 +28,19 @@ async function load(slug: string) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = await load((await params).slug);
-  return data ? { title: data.course.title, description: data.course.summary } : {};
+  const { slug } = await params;
+  const course = isShowcase ? sampleCourses.find((sample) => sample.slug === slug) : (await load(slug))?.course;
+  return course ? { title: course.title, description: course.summary } : {};
 }
 
 export default async function CoursePage({ params }: Props) {
-  const data = await load((await params).slug);
+  const { slug } = await params;
+  if (isShowcase) {
+    const sample = sampleCourses.find((course) => course.slug === slug);
+    if (!sample) notFound();
+    return <SampleCourseDetail course={sample} />;
+  }
+  const data = await load(slug);
   if (!data) notFound();
   const { course, isAdmin, isEnrolled } = data;
 

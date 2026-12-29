@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import type { Role } from "@/generated/prisma/enums";
 import { getDb } from "@/lib/db";
+import { isShowcase } from "@/lib/showcase";
 import { hashToken, newToken, SESSION_TTL_MS } from "./session-token";
 
 const COOKIE = "session";
@@ -31,7 +32,7 @@ export async function destroySession() {
 
 export const getCurrentUser = cache(async () => {
   const token = (await cookies()).get(COOKIE)?.value;
-  if (!token) return null;
+  if (!token || isShowcase) return null;
   const session = await getDb().session.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: true } });
   return session && session.expiresAt > new Date() ? session.user : null;
 });

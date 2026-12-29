@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { ShowcaseNotice } from "@/components/showcase-notice";
 import { getCurrentUser } from "@/features/auth/session";
+import { isShowcase } from "@/lib/showcase";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "ورود و ثبت‌نام" };
 
 export default async function LoginPage() {
+  if (isShowcase) return <ShowcaseNotice title="ورود و ثبت‌نام" feature="ورود با پیامک" />;
   if (await getCurrentUser()) redirect("/panel");
   return (
     <div className="container-page py-16">

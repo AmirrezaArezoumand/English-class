@@ -36,7 +36,7 @@ export default async function PanelPage() {
     <div className="container-page space-y-6 py-12">
       <h1 className="text-2xl font-extrabold">پنل من</h1>
       <p className="text-muted">وارد شده با شماره <bdi>{user.phone}</bdi></p>
-      <h2 className="section-title">دوره‌های من</h2>
+      <h2 id="progress" className="section-title">دوره‌های من</h2>
       {enrollments.length === 0 ? (
         <p className="text-muted">هنوز دوره‌ای ندارید. <Link href="/courses" className="underline">دیدن دوره‌ها</Link></p>
       ) : (
@@ -59,7 +59,7 @@ export default async function PanelPage() {
       )}
       {certificates.length > 0 && (
         <>
-          <h2 className="section-title">گواهی‌ها</h2>
+          <h2 id="certificates" className="section-title">گواهی‌ها</h2>
           <ul className="card divide-y divide-line px-5">
             {certificates.map((certificate) => (
               <li key={certificate.id}>

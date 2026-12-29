@@ -1,59 +1,107 @@
 "use client";
 
-import { Menu, User, X } from "lucide-react";
+import { Bell, ChevronDown, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { mainNav } from "@/config/site";
+import { useState, useTransition } from "react";
 import { Logo } from "./logo";
+import { CourseSearch, NavMenu } from "./nav-menu";
 import { ThemeToggle } from "./theme-toggle";
+import { getUpdates } from "./updates";
+import styles from "./Navigation.module.css";
+
+const categories = [
+  {
+    label: "دوره‌ها",
+    links: [
+      ["/courses", "همه دوره‌ها"],
+      ["/courses?level=A1", "مبتدی"],
+      ["/courses?q=گرامر", "گرامر"],
+      ["/courses?q=مکالمه", "مکالمه"],
+    ],
+  },
+  {
+    label: "آموزش‌ها",
+    links: [
+      ["/classes", "برنامه کلاس‌ها"],
+      ["/placement", "تعیین سطح"],
+      ["/panel", "پنل من"],
+    ],
+  },
+  {
+    label: "منابع آموزشی",
+    links: [
+      ["/resources", "منابع رایگان"],
+      ["/blog", "بلاگ آموزشی"],
+    ],
+  },
+  {
+    label: "درباره ما",
+    links: [
+      ["/about", "درباره ما"],
+      ["/verify", "اعتبارسنجی گواهی"],
+    ],
+    appearance: true,
+  },
+];
+
+function Updates() {
+  const [updates, setUpdates] = useState<Awaited<ReturnType<typeof getUpdates>>>();
+  const [pending, startTransition] = useTransition();
+  return (
+    <NavMenu
+      label="اطلاعیه‌ها"
+      buttonClass={styles.bell}
+      trigger={<><Bell aria-hidden />{updates === undefined && !pending && <span />}</>}
+      onOpen={() => startTransition(async () => setUpdates(await getUpdates()))}
+    >
+      <strong>اطلاعیه‌ها</strong>
+      <div role="status">
+        {pending ? "در حال دریافت…" : !updates ? "دریافت اطلاعیه‌ها ممکن نشد." :
+          !updates.live && !updates.post ? "هنوز اطلاعیه‌ای منتشر نشده است." : (
+            <>
+              {updates.live && (
+                <Link href="/classes">کلاس بعدی، {updates.live.title}<small>{updates.live.time} به وقت تهران</small></Link>
+              )}
+              {updates.post && <Link href={`/blog/${updates.post.slug}`}>تازه‌ترین مطلب، {updates.post.title}</Link>}
+            </>
+          )}
+      </div>
+      <Link href="/classes">مشاهده برنامه کلاس‌ها</Link>
+    </NavMenu>
+  );
+}
 
 export function Header({ signedIn }: { signedIn: boolean }) {
-  const account = signedIn ? { href: "/panel", label: "پنل من" } : { href: "/login", label: "ورود / ثبت‌نام" };
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  const links = mainNav.map(({ href, label }) => (
-    <li key={href}>
-      <Link
-        href={href}
-        onClick={() => setOpen(false)}
-        aria-current={pathname === href ? "page" : undefined}
-        className="block border-b-2 border-transparent py-3 text-sm text-muted hover:text-text aria-[current=page]:border-gold aria-[current=page]:font-bold aria-[current=page]:text-text lg:py-2"
-      >
-        {label}
-      </Link>
-    </li>
-  ));
-
   return (
-    <header className="border-b border-line">
-      <div className="container-page flex h-20 items-center justify-between gap-3">
-        <Logo />
-        <nav aria-label="منوی اصلی" className="hidden lg:block">
-          <ul className="flex gap-5">{links}</ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <Link href={account.href} className="btn btn-secondary hidden text-sm sm:inline-flex">
-            <User aria-hidden className="size-4" />
-            {account.label}
-          </Link>
-          <button type="button" className="icon-button lg:hidden" aria-expanded={open} aria-controls="mobile-menu" aria-label="منو" onClick={() => setOpen(!open)}>
-            {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
-          </button>
-        </div>
-      </div>
-      <nav id="mobile-menu" aria-label="منوی موبایل" hidden={!open} className="border-t border-line lg:hidden">
-        <ul className="container-page py-2">
-          {links}
-          <li className="sm:hidden">
-            <Link href={account.href} onClick={() => setOpen(false)} className="block py-3 text-sm font-bold">
-              {account.label}
-            </Link>
-          </li>
-        </ul>
+    <header className={styles.header}>
+      <Logo />
+      <nav aria-label="منوی اصلی" className={styles.desktop}>
+        <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>صفحه اصلی</Link>
+        {categories.map(({ label, links, appearance }) => (
+          <NavMenu
+            key={label}
+            label={label}
+            buttonClass={styles.trigger}
+            trigger={<>{label}<ChevronDown aria-hidden strokeWidth={3} /></>}
+          >
+            {links.map(([href, text]) => (
+              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{text}</Link>
+            ))}
+            {appearance && <ThemeToggle />}
+          </NavMenu>
+        ))}
+        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>تماس با ما</Link>
       </nav>
+      <div className={styles.actions}>
+        <CourseSearch />
+        <Updates />
+        <Link href={signedIn ? "/panel" : "/login"} className={styles.account}>
+          <User aria-hidden strokeWidth={1.5} fill="currentColor" />
+          {signedIn ? "پنل من" : "ورود / ثبت نام"}
+        </Link>
+      </div>
     </header>
   );
 }

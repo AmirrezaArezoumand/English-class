@@ -7,10 +7,16 @@ import { getDb } from "@/lib/db";
 import { formatDay } from "@/lib/jalali";
 import { JsonLd } from "@/components/json-ld";
 import { appOrigin } from "@/lib/origin";
+import { isShowcase } from "@/lib/showcase";
+import { showcaseLessons } from "@/lib/showcase-lessons";
 
 type Props = { params: Promise<{ slug: string }> };
 
 async function load(slug: string) {
+  if (isShowcase) {
+    const lesson = showcaseLessons.find((item) => item.slug === slug);
+    return lesson ? { ...lesson, id: slug, status: "PUBLISHED", coverKey: null, publishedAt: null } : null;
+  }
   const post = await getDb().post.findUnique({ where: { slug } });
   if (!post) return null;
   return post.status === "PUBLISHED" || (await getCurrentUser())?.role === "ADMIN" ? post : null;
@@ -36,6 +42,7 @@ export default async function PostPage({ params }: Props) {
         <img src={`/media/posts/${post.id}?v=${encodeURIComponent(post.coverKey)}`} alt="" className="aspect-[2/1] w-full rounded-3xl object-cover" />
       )}
       <RichText source={post.body} />
+      {isShowcase && <Link href={`/resources#${post.slug}`} className="btn btn-primary">تمرین این درس</Link>}
     </article>
   );
 }

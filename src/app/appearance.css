@@ -1,0 +1,141 @@
+:root {
+  --bg: #001b45;
+  --surface: #062b5e;
+  --text: #fcfcff;
+  --muted: #d3e6ff;
+  --line: #34659f;
+  --accent: #ffdf51;
+  --ep-primary: #ff2d3d;
+  --ep-accent: #ffeb23;
+  --ep-ink: white;
+  --ep-cta: linear-gradient(#ff6572 0%, #fb1328 34%, #da0013 78%, #fe3845);
+  --ep-edge: #4bdcff;
+  --ep-border: #57b2ff;
+  --ep-core: #00225b;
+  --ep-base: #04367b;
+  --ep-glint: #41a8ff;
+  --ep-dot: #4092e6;
+  --ep-shade: #003382;
+  --ep-ray: #18afff;
+  --ep-hero: url("../assets/english-pro/blue-wide.webp");
+  --ep-compact: url("../assets/english-pro/blue-compact.webp");
+  --ep-icons: url("../assets/english-pro/blue-icons.webp");
+  --ep-sign: url("../assets/english-pro/blue-signature.webp");
+  --ep-mark: url("../assets/english-pro/blue-book.webp");
+  --ep-photo-y: 0%;
+  color-scheme: dark;
+}
+:root[data-theme="neon"] {
+  --bg: #001329;
+  --surface: #032544;
+  --muted: #c1e0f6;
+  --line: #206089;
+  --accent: #beff04;
+  --ep-primary: #ff452c;
+  --ep-accent: #c1ff00;
+  --ep-cta: linear-gradient(#ff856c, #ff3e24 32%, #e8210d 72%, #ff5947);
+  --ep-edge: #53f6ff;
+  --ep-border: #60d9ff;
+  --ep-core: #00132b;
+  --ep-base: #012441;
+  --ep-glint: #258dbe;
+  --ep-dot: #a7e600;
+  --ep-shade: #00243d;
+  --ep-ray: #76ff00;
+  --ep-hero: url("../assets/english-pro/neon-wide.webp");
+  --ep-compact: url("../assets/english-pro/neon-compact.webp");
+  --ep-icons: url("../assets/english-pro/neon-icons.webp");
+  --ep-sign: url("../assets/english-pro/neon-signature.webp");
+  --ep-mark: url("../assets/english-pro/neon-book.webp");
+  --ep-photo-y: 50%;
+}
+:root[data-theme="purple"] {
+  --bg: #100627;
+  --surface: #2a134c;
+  --muted: #efdfff;
+  --line: #79439f;
+  --accent: #ffbf22;
+  --ep-primary: #ffac00;
+  --ep-accent: #00e9ff;
+  --ep-ink: #190a01;
+  --ep-cta: linear-gradient(#ffda42, #ffa500 30%, #e27300 72%, #ffae00);
+  --ep-edge: #f66fff;
+  --ep-border: #cb65ff;
+  --ep-core: #210539;
+  --ep-base: #390c5b;
+  --ep-glint: #b445ee;
+  --ep-shade: #350039;
+  --ep-dot: #9c20b6;
+  --ep-ray: #e41aff;
+  --ep-hero: url("../assets/english-pro/purple-wide.webp");
+  --ep-compact: url("../assets/english-pro/purple-compact.webp");
+  --ep-icons: url("../assets/english-pro/purple-icons.webp");
+  --ep-sign: url("../assets/english-pro/purple-signature.webp");
+  --ep-mark: url("../assets/english-pro/purple-book.webp");
+  --ep-photo-y: 100%;
+}
+:root[data-theme="light"] {
+  --bg: #f3f8ff;
+  --surface: #fff;
+  --text: #062957;
+  --muted: #425676;
+  --line: #bfd2f1;
+  --accent: #1151a4;
+  --ep-accent: #005dbc;
+  --ep-border: #5298da;
+  --ep-shade: #dcebff;
+  --ep-ray: #59b2ff;
+  color-scheme: light;
+}
+:root {
+  --ep-glass:
+    radial-gradient(ellipse 43% 92% at 0% 0%, var(--ep-glint), transparent 76%),
+    radial-gradient(ellipse 38% 102% at 103% 117%, var(--ep-glint), transparent 78%),
+    linear-gradient(160deg, var(--ep-base), var(--ep-core) 77%);
+  --ep-shadow:
+    inset 0 0 3px #fff9,
+    inset 0 0 min(1.7vw, 28px) color-mix(in srgb, var(--ep-glint) 74%, transparent),
+    0 0 min(1vw, 18px) color-mix(in srgb, var(--ep-glint) 43%, transparent);
+  --ep-glow: color-mix(in srgb, var(--ep-ray) 36%, transparent);
+}
+:root[data-theme="light"] {
+  --ep-glass: linear-gradient(145deg, #fff, #dcefff);
+  --ep-shadow: 0 3px 14px #046bc422;
+}
+.ep-mark {
+  background: var(--ep-mark) center / 100% 100% no-repeat;
+  clip-path: polygon(1% 10%,10% 12%,10% 1%,27% 4%,41% 12%,50% 24%,60% 10%,78% 3%,90% 1%,90% 10%,99% 10%,99% 81%,78% 80%,64% 86%,50% 98%,37% 87%,22% 81%,1% 82%);
+}
+[data-theme="light"] .ep-mark {
+  mix-blend-mode: normal;
+  background-color: #00337f;
+  border-radius: 20%;
+  overflow: hidden;
+}
+body {
+  min-height: 100dvh;
+  background:
+    linear-gradient(142deg, var(--ep-glow), transparent 9%) top left / 74% 410px no-repeat,
+    radial-gradient(ellipse at 0 24%, var(--ep-shade), transparent 44%),
+    radial-gradient(ellipse at 100% 47%, var(--ep-shade), transparent 51%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+}
+body::before {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(143deg, transparent, var(--ep-ray) 3%, #fff8 3.2%, transparent 5%, var(--ep-glow) 11%, transparent 11.1%) top left / 60% 30vw no-repeat,
+    linear-gradient(142deg, transparent 46%, var(--ep-glow) 48%, transparent 58%) top right / 12% 10vw no-repeat,
+    linear-gradient(142deg, transparent 42%, var(--ep-glow) 52%, transparent 55%) bottom left / 15% 11vw no-repeat;
+  mask-image: linear-gradient(black,transparent 28%,transparent 80%,black);
+}
+main, footer { position: relative; }
+@media (max-width: 959px) {
+  body { padding-bottom: calc(clamp(80px,18vw,170px) + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(clamp(80px,18vw,170px) + env(safe-area-inset-bottom)); }
+}

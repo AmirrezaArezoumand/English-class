@@ -1,6 +1,6 @@
 <div align="center">
 
-# English with AREZ
+# EnglishPro
 
 **Learn • Practice • Grow**
 
@@ -17,16 +17,20 @@ A Persian-first (RTL) platform for teaching English
 <img src="docs/screenshots/home-desktop.jpg" alt="صفحه‌ی اصلی در دسکتاپ" width="100%">
 
 <img src="docs/screenshots/home-mobile.jpg" alt="صفحه‌ی اصلی در موبایل، حالت تیره" width="30%">&nbsp;
-<img src="docs/screenshots/home-mobile-light.jpg" alt="صفحه‌ی اصلی در موبایل، حالت روشن" width="30%">&nbsp;
+<img src="docs/screenshots/home-mobile-purple.jpg" alt="صفحه‌ی اصلی در موبایل، تم بنفش" width="30%">&nbsp;
 <img src="docs/screenshots/course-mobile.jpg" alt="صفحه‌ی دوره در موبایل" width="30%">
 
-<sub>عکس‌ها با داده‌ی نمونه گرفته شده‌اند و تصویر مدرس موقتی است.</sub>
+<sub>تصاویر صفحهٔ اصلی با محتوای نمایشی گرفته شده‌اند.</sub>
 
 </div>
 
 <div dir="rtl">
 
-> **وضعیت:** کدنویسی کامل است، ولی سایت هنوز روی سرور منتشر نشده. «English class» نام موقت مخزن و «English with AREZ» نام موقت سایت است.
+## نسخهٔ نمایشی
+
+در Vercel، اگر `DATABASE_URL` تنظیم نشده باشد، نسخهٔ نمایشی با دوره‌های نمونه، جست‌وجو، تمرین و تعیین سطح کوتاه نمایش داده می‌شود. برای اجرای همین حالت روی رایانه، `SHOWCASE=1` را بدون `DATABASE_URL` تنظیم کنید. در این حالت ثبت‌نام، پیامک، پرداخت و ذخیرهٔ اطلاعات کاربران غیرفعال است. برای راه‌اندازی کامل، مراحل پایین را دنبال کنید.
+
+با سه دکمهٔ زیر بنر، رنگ‌بندی آبی، نئونی یا بنفش را انتخاب کنید. تنظیمات نمایش از منوی «درباره ما» در دسکتاپ و «تنظیمات» در موبایل هم در دسترس است.
 
 ## امکانات
 

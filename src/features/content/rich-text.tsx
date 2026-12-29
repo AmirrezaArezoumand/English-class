@@ -7,7 +7,7 @@ export function RichText({ source }: { source: string }) {
         block.type === "heading" ? (
           <h2 key={i} className="pt-3 text-xl font-extrabold" dir="auto">{block.text}</h2>
         ) : block.type === "list" ? (
-          <ul key={i} className="list-disc space-y-1 ps-6">
+          <ul key={i} className="list-disc space-y-1 px-6">
             {block.items.map((item, j) => <li key={j} dir="auto">{item}</li>)}
           </ul>
         ) : (

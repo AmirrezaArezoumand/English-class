@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShowcaseNotice } from "@/components/showcase-notice";
 import { site } from "@/config/site";
 import { readCertificateCode } from "@/features/learning/rules";
 import { getDb } from "@/lib/db";
 import { formatDay } from "@/lib/jalali";
+import { isShowcase } from "@/lib/showcase";
 
 // The page shows a person's name, so search engines are asked to skip it.
 export const metadata: Metadata = { title: "اعتبارسنجی گواهی", robots: { index: false, follow: false } };
 
 export default async function VerifyResultPage({ params }: { params: Promise<{ code: string }> }) {
+  if (isShowcase) return <ShowcaseNotice title="اعتبارسنجی گواهی" feature="بررسی کد گواهی" />;
   const code = readCertificateCode(decodeURIComponent((await params).code));
   const certificate = code ? await getDb().certificate.findUnique({ where: { code } }) : null;
   return (

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { ShowcaseNotice } from "@/components/showcase-notice";
 import { getSetting } from "@/features/content/store";
+import { isShowcase } from "@/lib/showcase";
 import { ContactForm } from "./contact-form";
 
-export const metadata: Metadata = { title: "تماس با من" };
+export const metadata: Metadata = { title: "تماس با ما" };
 
 export default async function ContactPage() {
+  if (isShowcase) return <ShowcaseNotice title="تماس با ما" feature="ارسال پیام" />;
   const contact = await getSetting("contact");
   const handle = (value: string) => value.replace(/^@/, "");
   const rows = [

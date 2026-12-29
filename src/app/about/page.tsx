@@ -3,7 +3,7 @@ import Link from "next/link";
 import { RichText } from "@/features/content/rich-text";
 import { getSetting } from "@/features/content/store";
 
-export const metadata: Metadata = { title: "درباره من" };
+export const metadata: Metadata = { title: "درباره ما" };
 
 export default async function AboutPage() {
   const about = await getSetting("about");

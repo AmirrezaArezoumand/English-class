@@ -1,23 +1,28 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { setAppearance, useAppearance } from "./appearance";
+import styles from "./Navigation.module.css";
+
+const themes = [
+  ["blue", "آبی"],
+  ["neon", "نئونی"],
+  ["purple", "بنفش"],
+  ["light", "روشن"],
+] as const;
 
 export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage can be unavailable; the choice then lasts for this page only.
-    }
-  }
-
+  const appearance = useAppearance();
   return (
-    <button type="button" onClick={toggle} className="icon-button" aria-label="تغییر حالت روشن و تیره">
-      <Sun aria-hidden className="size-5 [[data-theme=light]_&]:hidden" />
-      <Moon aria-hidden className="hidden size-5 [[data-theme=light]_&]:block" />
-    </button>
+    <fieldset className={styles.themes}>
+      <legend>رنگ‌بندی سایت</legend>
+      <div>
+        {themes.map(([value, name]) => (
+          <button key={value} type="button" aria-pressed={appearance === value} onClick={() => setAppearance(value)}>
+            <span data-color={value} />
+            {name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }

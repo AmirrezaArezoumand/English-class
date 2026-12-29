@@ -1,6 +1,6 @@
 @import "tailwindcss";
+@import "./appearance.css";
 
-:root,
 .theme-dark {
   --bg: #1a0b2e;
   --surface: #2a1648;
@@ -10,15 +10,6 @@
   --accent: #f5b83d;
   color-scheme: dark;
 }
-:root[data-theme="light"] {
-  --bg: #f8f5fc;
-  --surface: #ffffff;
-  --text: #23103d;
-  --muted: #5b4a75;
-  --line: #ddd2ee;
-  --accent: #6b3fa8;
-  color-scheme: light;
-}
 
 @theme inline {
   --color-bg: var(--bg);
@@ -27,19 +18,12 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-brand: #7c4dba;
+  --color-brand: var(--ep-glint);
   --color-gold: #f5b83d;
   --color-ink: #23103d;
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
 }
 
-.page-fill { fill: #1a0b2e; }
-:root[data-theme="light"] .page-fill { fill: #f8f5fc; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-}
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -48,12 +32,18 @@ body {
 @layer components {
   .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors; }
-  .btn-primary { @apply bg-gold text-ink hover:bg-[#ffca5c]; }
+  .btn-primary {
+    background: var(--ep-cta);
+    color: var(--ep-ink);
+    border: 1px solid color-mix(in srgb, white 75%, var(--ep-primary));
+    box-shadow: inset 0 1px 5px #fff8, 0 0 12px color-mix(in srgb, var(--ep-primary) 42%, transparent);
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
   .btn-secondary { @apply border border-accent text-text hover:bg-surface; }
   .glass { @apply rounded-3xl border border-line backdrop-blur-md; background: color-mix(in srgb, var(--surface) 72%, transparent); }
-  .card { @apply rounded-3xl border border-line bg-surface shadow-lg shadow-black/10; }
+  .card { @apply rounded-3xl border border-line bg-surface; box-shadow: var(--ep-shadow); }
   .section-title { @apply flex items-center gap-3 text-xl font-extrabold sm:text-3xl; }
-  .section-title::before { content: ""; @apply h-1.5 w-8 shrink-0 rounded-full bg-gold; }
+  .section-title::before { content: ""; @apply h-7 w-2 shrink-0 rounded-full; background: var(--ep-cta); }
   .icon-tile { @apply grid size-12 shrink-0 place-items-center rounded-2xl border border-line bg-brand/20 text-accent; }
   .label { @apply grid gap-1 text-sm font-bold; }
   .field { @apply min-h-12 w-full rounded-2xl border border-line bg-bg px-4 font-normal; }
@@ -62,9 +52,4 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .ribbon path { stroke-dasharray: 1; animation: draw 1.4s ease-out both; }
-  @keyframes draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
 }

@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { securityHeaders } from "@/lib/security-headers";
+import { isShowcase } from "@/lib/showcase";
 
 export function proxy(request: NextRequest) {
+  if (isShowcase && /^\/(checkout|dev|media|certificates|api\/payments)(\/|$)/.test(request.nextUrl.pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const headers = securityHeaders({
     nonce,
