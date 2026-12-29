@@ -27,13 +27,13 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#001b45" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#100321" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const signedIn = Boolean(await getCurrentUser());
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="fa" dir="rtl" data-theme="blue" data-scroll-behavior="smooth" className={vazirmatn.variable} suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme="gold" data-scroll-behavior="smooth" className={vazirmatn.variable} suppressHydrationWarning>
       <head>
         <ThemeScript nonce={nonce} />
       </head>

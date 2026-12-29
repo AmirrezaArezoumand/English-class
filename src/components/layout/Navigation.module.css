@@ -217,10 +217,7 @@
   border-radius: 50%;
   box-shadow: inset 0 1px 3px #fff9, 0 0 3px #0005;
 }
-.themes [data-color="blue"] { background: #118cff; }
-.themes [data-color="neon"] { background: #b6fa00; }
-.themes [data-color="purple"] { background: #b333ee; }
-.themes [data-color="light"] { background: white; }
+.themes [data-color] { background: var(--swatch); }
 
 @media (min-width: 960px) and (max-width: 1140px) {
   .desktop { width: 45%; font-size: 11.5px; }
@@ -321,4 +318,38 @@
   }
   .bottom .search { width: 100%; margin-block: 14px; }
   .bottom .search input { font-size: 16px; }
+}
+.themes button { white-space: nowrap; font-size: 13px; }
+.themes [data-color="light"] { border: 1px solid #aac2d9; }
+.themes button:last-child { grid-column: 1/-1; }
+:global([data-theme="gold"]) .header { font-weight: 550; height: clamp(62px,4.9vw,76px); }
+:global([data-theme="gold"]) .account {
+  font-size: 1em;
+  font-weight: 800;
+  color: var(--ep-ink);
+  box-shadow: inset 0 1px 5px #ffe8ad, 0 0 1.15em #ffa73738;
+}
+:global([data-theme="gold"]) .search { border-color: #784184; }
+:global([data-theme="gold"]) .bottom {
+  background: radial-gradient(ellipse at -5% -8%,#77286199,transparent 55%),#170327f5;
+}
+:global([data-theme="gold"]) .tab:is([aria-current],[aria-expanded="true"]) {
+  color: #ffdf79;
+  background: radial-gradient(ellipse at 50% 121%, #d9783857,transparent 73%), linear-gradient(100deg, transparent, #57234b50);
+  outline: 0;
+  box-shadow: inset 0 2px 6px #ffc23628, inset 0 -4px 8px #f49f4540;
+  text-shadow: 0 0 12px #ff983788;
+}
+:global([data-theme="gold"]) .tab:is([aria-current],[aria-expanded="true"]) svg {
+  filter: drop-shadow(0 0 7px #ff9a2c6e);
+}
+:global([data-theme="gold"]) .bell span { background: #fa2443; }
+@media (max-width: 959px) {
+  :global([data-theme="gold"]) .header { height: clamp(64px,14vw,112px); }
+  :global([data-theme="gold"]) .bell { width: 10vw; height: 10vw; min-width: 35px; min-height: 35px; }
+  :global([data-theme="gold"]) .account { min-height: 8.4vw; }
+  :global([data-theme="gold"]) .logo { font-size: max(14px,3.54vw); }
+}
+@media (max-width: 370px) {
+  .themes button { font-size: 11px; padding-inline: 5px; gap: 5px; }
 }

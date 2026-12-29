@@ -1,3 +1,8 @@
+[data-color="gold"] { --swatch: #ffbd43; }
+[data-color="blue"] { --swatch: #188cff; }
+[data-color="neon"] { --swatch: #b6fa00; }
+[data-color="purple"] { --swatch: #c73aec; }
+[data-color="light"] { --swatch: white; }
 :root {
   --bg: #001b45;
   --surface: #062b5e;
@@ -14,7 +19,6 @@
   --ep-core: #00225b;
   --ep-base: #04367b;
   --ep-glint: #41a8ff;
-  --ep-dot: #4092e6;
   --ep-shade: #003382;
   --ep-ray: #18afff;
   --ep-hero: url("../assets/english-pro/blue-wide.webp");
@@ -39,7 +43,6 @@
   --ep-core: #00132b;
   --ep-base: #012441;
   --ep-glint: #258dbe;
-  --ep-dot: #a7e600;
   --ep-shade: #00243d;
   --ep-ray: #76ff00;
   --ep-hero: url("../assets/english-pro/neon-wide.webp");
@@ -65,7 +68,6 @@
   --ep-base: #390c5b;
   --ep-glint: #b445ee;
   --ep-shade: #350039;
-  --ep-dot: #9c20b6;
   --ep-ray: #e41aff;
   --ep-hero: url("../assets/english-pro/purple-wide.webp");
   --ep-compact: url("../assets/english-pro/purple-compact.webp");
@@ -139,3 +141,44 @@ main, footer { position: relative; }
   body { padding-bottom: calc(clamp(80px,18vw,170px) + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: calc(clamp(80px,18vw,170px) + env(safe-area-inset-bottom)); }
 }
+:root[data-theme="gold"] {
+  --bg: #100321;
+  --surface: #27093d;
+  --muted: #e4d4ec;
+  --line: #653978;
+  --accent: #ffca60;
+  --ep-primary: #ffc354;
+  --ep-accent: #ffd070;
+  --ep-ink: #190a19;
+  --ep-cta: linear-gradient(165deg, #fff5b4 0%, #ffda7f 22%, #f8b852 59%, #ce842c 88%, #ffd077);
+  --ep-edge: #feb6d6;
+  --ep-border: #8a529e;
+  --ep-core: #19032d;
+  --ep-base: #2d0b44;
+  --ep-glint: #77347e;
+  --ep-ray: #aa4394;
+  --ep-shade: #230637;
+  --ep-hero: url("../assets/english-pro/gold-wide.webp");
+  --ep-compact: url("../assets/english-pro/gold-compact.webp");
+  --ep-icons: url("../assets/english-pro/gold-icons.webp");
+  --ep-sign: url("../assets/english-pro/gold-signature.webp");
+  --ep-mark: url("../assets/english-pro/gold-book.webp");
+  --ep-glass:
+    radial-gradient(ellipse 52% 85% at -5% -11%, #df8cad99, transparent 82%),
+    radial-gradient(ellipse 42% 76% at 108% 114%, #c061953b, transparent 93%),
+    linear-gradient(149deg,#511956 0%, #260938 44%, #19032c 86%);
+  --ep-shadow: inset 0 0 15px #bc58cd35, inset 0 0 2px #ffc1e480, 0 5px 16px #08011070;
+}
+[data-theme="gold"] body {
+  background:
+    radial-gradient(ellipse at 2% 20%, #32104880, transparent 42%),
+    radial-gradient(ellipse at 80% 101%, #30073a80, transparent 51%),
+    linear-gradient(135deg,#170525, #0d011f 54%, #180323) fixed;
+}
+[data-theme="gold"] body::before {
+  background:
+    linear-gradient(135deg, #692969, transparent 8%, #d776bd40 9%, transparent 14%) left top / 60% 48vw no-repeat,
+    linear-gradient(143deg, transparent 45%, #e97ad01a 46%, transparent 62%) right top / 21% 22vw no-repeat,
+    linear-gradient(142deg,transparent 23%,#89288550 44%,transparent 56%) left bottom / 17% 30vw no-repeat;
+}
+[data-theme="gold"] .ep-mark { clip-path: none; mix-blend-mode: lighten; }

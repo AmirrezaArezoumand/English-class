@@ -1,14 +1,7 @@
 "use client";
 
-import { setAppearance, useAppearance } from "./appearance";
+import { appearances, setAppearance, themeNames, useAppearance } from "./appearance";
 import styles from "./Navigation.module.css";
-
-const themes = [
-  ["blue", "آبی"],
-  ["neon", "نئونی"],
-  ["purple", "بنفش"],
-  ["light", "روشن"],
-] as const;
 
 export function ThemeToggle() {
   const appearance = useAppearance();
@@ -16,10 +9,10 @@ export function ThemeToggle() {
     <fieldset className={styles.themes}>
       <legend>رنگ‌بندی سایت</legend>
       <div>
-        {themes.map(([value, name]) => (
+        {appearances.map((value) => (
           <button key={value} type="button" aria-pressed={appearance === value} onClick={() => setAppearance(value)}>
             <span data-color={value} />
-            {name}
+            {themeNames[value]}
           </button>
         ))}
       </div>

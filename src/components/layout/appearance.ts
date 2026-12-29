@@ -2,8 +2,15 @@
 
 import { useSyncExternalStore } from "react";
 
-export const appearances = ["blue", "neon", "purple", "light"] as const;
+export const appearances = ["gold", "blue", "neon", "purple", "light"] as const;
 type Appearance = typeof appearances[number];
+export const themeNames: Record<Appearance, string> = {
+  gold: "بنفش و طلایی",
+  blue: "آبی",
+  neon: "نئونی",
+  purple: "بنفش و فیروزه‌ای",
+  light: "سفید",
+};
 
 function subscribe(onChange: () => void) {
   window.addEventListener("appearancechange", onChange);
@@ -24,6 +31,6 @@ export function useAppearance() {
   return useSyncExternalStore(
     subscribe,
     () => document.documentElement.dataset.theme as Appearance,
-    () => "blue" as const,
+    () => appearances[0],
   );
 }

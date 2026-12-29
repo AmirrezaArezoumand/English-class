@@ -2,7 +2,7 @@
 
 import { appearances } from "./appearance";
 
-// Keep the previous light preference. Legacy "dark" uses the new blue default.
+// Validate the previously saved theme before first paint.
 const script = `try{const t=localStorage.getItem("theme");if(${JSON.stringify(appearances)}.includes(t))document.documentElement.dataset.theme=t}catch(e){}`;
 
 /**

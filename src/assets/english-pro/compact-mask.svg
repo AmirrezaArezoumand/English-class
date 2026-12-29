@@ -2,7 +2,10 @@
   <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
   <path fill="white" filter="url(#soft)" d="M474 -50 H900 V460 H565 L548 356 L472 324 L379 340 L380 252 L438 244 L438 180 L474 173 Z"/>
   <path fill="white" d="M880 0 H941 V401 H880 Z"/>
-  <defs><linearGradient id="wave" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient></defs>
+  <defs>
+    <linearGradient id="wave" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <linearGradient id="fade"><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  </defs>
   <path fill="url(#wave)" d="M28 348 H405 V363 H28Z"/>
-  <path fill="white" d="M28 362 H405 V401 H28Z"/>
+  <path fill="url(#fade)" d="M28 362 H405 V401 H28Z"/>
 </svg>
