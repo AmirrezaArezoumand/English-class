@@ -34,7 +34,7 @@ export function CourseTile({ href, title, summary, tag, meta, icon: Icon, image 
           </span>
         </div>
       </div>
-      <div className="relative w-[36%] max-w-44 shrink-0 bg-gradient-to-br from-brand to-ink [clip-path:ellipse(112%_170%_at_0%_100%)] sm:order-first sm:aspect-[2/1] sm:w-full sm:max-w-none sm:[clip-path:none]">
+      <div className="relative w-[36%] max-w-44 shrink-0 bg-gradient-to-br from-brand to-surface-2 [clip-path:ellipse(112%_170%_at_0%_100%)] sm:order-first sm:aspect-[2/1] sm:w-full sm:max-w-none sm:[clip-path:none]">
         {image}
         <span className="absolute left-2 top-2 max-w-[80%] truncate rounded-full bg-gold px-2.5 py-0.5 text-[0.65rem] font-bold text-ink sm:left-auto sm:right-3 sm:top-3 sm:text-xs">{tag}</span>
         <span className="absolute bottom-2 left-2 grid h-7 w-10 place-items-center rounded-full bg-gold text-ink shadow-md shadow-black/30 sm:hidden">

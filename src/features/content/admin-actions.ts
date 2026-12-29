@@ -88,9 +88,9 @@ export async function saveHome(_: string, form: FormData): Promise<string> {
   const home = await current("home");
   const parsed = homeSchema.safeParse({
     ...home,
-    ...Object.fromEntries(["badge", "titleLine1", "titleLine2", "titleLine3", "subtitle", "cardTitle", "ctaTitle", "ctaText"].map((k) => [k, get(k)])),
+    ...Object.fromEntries(["titleLine1", "titleLine2", "titleLine3", "subtitle"].map((k) => [k, get(k)])),
     benefits: rows(4, (i) => get(`benefit${i}`)),
-    facts: rows(4, (i) => ({ title: get(`factTitle${i}`), text: get(`factText${i}`) })),
+    facts: rows(5, (i) => ({ title: get(`factTitle${i}`), text: get(`factText${i}`) })),
     steps: rows(4, (i) => ({ title: get(`stepTitle${i}`), text: get(`stepText${i}`) })),
     faq: rows(8, (i) => ({ q: get(`faqQ${i}`), a: get(`faqA${i}`) })),
     stats: rows(4, (i) => ({ label: get(`statLabel${i}`), value: get(`statValue${i}`), isVisible: form.get(`statShow${i}`) === "on" })),

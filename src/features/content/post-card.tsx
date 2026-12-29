@@ -6,7 +6,7 @@ type Props = { post: { id: string; slug: string; title: string; summary: string;
 export function PostCard({ post }: Props) {
   return (
     <Link href={`/blog/${post.slug}`} className="card flex h-full flex-col overflow-hidden hover:border-gold">
-      <div className="relative aspect-[2/1] bg-gradient-to-br from-brand to-ink">
+      <div className="relative aspect-[2/1] bg-gradient-to-br from-brand to-surface-2">
         {post.coverKey && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`/media/posts/${post.id}?v=${encodeURIComponent(post.coverKey)}`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />

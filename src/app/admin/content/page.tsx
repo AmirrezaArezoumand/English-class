@@ -30,13 +30,13 @@ export default async function ContentPage() {
     <div className="container-page max-w-3xl space-y-8 py-12">
       <h1 className="text-2xl font-extrabold">محتوای سایت</h1>
 
-      <h2 className="section-title">عکس بالای صفحه‌ی اصلی</h2>
+      <h2 className="section-title">عکس مدرس (صفحه‌ی «درباره من»)</h2>
       <div className="card flex flex-wrap items-center gap-4 p-5">
-        <p className="text-sm text-muted">{home.heroPhotoKey ? "عکس شما نمایش داده می‌شود." : "عکس نمونه نمایش داده می‌شود."}</p>
+        <p className="text-sm text-muted">{home.heroPhotoKey ? "عکس شما نمایش داده می‌شود." : "هنوز عکسی آپلود نشده است."}</p>
         <FileUpload kind="hero" id="home" label="آپلود عکس مدرس" />
         {home.heroPhotoKey && (
           <form action={removeHeroPhoto}>
-            <button className="min-h-11 text-sm text-accent underline">برگشت به عکس نمونه</button>
+            <button className="min-h-11 text-sm text-accent underline">حذف عکس</button>
           </form>
         )}
       </div>
@@ -44,21 +44,21 @@ export default async function ContentPage() {
       <h2 className="section-title">صفحه‌ی اصلی</h2>
       <ActionForm action={saveHome} submit="ذخیره‌ی صفحه‌ی اصلی">
         <Group title="بخش بالای صفحه">
-          <Field name="badge" label="برچسب بالای تیتر" value={home.badge} max={60} />
-          <Field name="titleLine1" label="تیتر، سطر اول" value={home.titleLine1} max={30} />
-          <Field name="titleLine2" label="تیتر، سطر دوم" value={home.titleLine2} max={30} />
-          <Field name="titleLine3" label="تیتر، سطر سوم (با خط طلایی)" value={home.titleLine3} max={30} />
+          <Field name="titleLine1" label="تیتر، بخش اول" value={home.titleLine1} max={30} />
+          <Field name="titleLine2" label="تیتر، کلمه‌ی طلایی" value={home.titleLine2} max={30} />
+          <Field name="titleLine3" label="تیتر، ادامه" value={home.titleLine3} max={30} />
           <Field name="subtitle" label="توضیح زیر تیتر" value={home.subtitle} max={200} rows={2} />
-          <Field name="cardTitle" label="عنوان کارت کناری (دسکتاپ)" value={home.cardTitle} max={60} />
-          {slots(4).map((i) => <Field key={i} name={`benefit${i}`} label={`مورد ${n(i)} کارت`} value={home.benefits[i]} max={60} />)}
         </Group>
-        <Group title="چهار ویژگی زیر بخش بالا">
-          {slots(4).map((i) => (
+        <Group title="نوار ویژگی‌ها">
+          {slots(5).map((i) => (
             <div key={i} className="grid gap-3 sm:grid-cols-2">
-              <Field name={`factTitle${i}`} label={`عنوان ${n(i)}`} value={home.facts[i]?.title} max={80} />
-              <Field name={`factText${i}`} label="زیرنویس" value={home.facts[i]?.text} max={400} />
+              <Field name={`factTitle${i}`} label={`سطر اول ${n(i)}`} value={home.facts[i]?.title} max={80} />
+              <Field name={`factText${i}`} label="سطر دوم" value={home.facts[i]?.text} max={400} />
             </div>
           ))}
+        </Group>
+        <Group title="بنر «چرا ما»">
+          {slots(4).map((i) => <Field key={i} name={`benefit${i}`} label={`مورد ${n(i)}`} value={home.benefits[i]} max={60} />)}
         </Group>
         <Group title="آمار">
           <p className="text-sm text-muted">فقط آمار واقعی را روشن کنید.</p>
@@ -77,10 +77,6 @@ export default async function ContentPage() {
               <Field name={`stepText${i}`} label="توضیح" value={home.steps[i]?.text} max={400} rows={2} />
             </div>
           ))}
-        </Group>
-        <Group title="دعوت به تعیین سطح">
-          <Field name="ctaTitle" label="تیتر" value={home.ctaTitle} max={80} />
-          <Field name="ctaText" label="توضیح" value={home.ctaText} max={200} />
         </Group>
         <Group title="پرسش‌های پرتکرار">
           <p className="text-sm text-muted">ردیفی که پرسش یا پاسخش خالی باشد نمایش داده نمی‌شود.</p>
