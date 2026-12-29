@@ -1,9 +1,9 @@
 import { BookOpen, GraduationCap, MessagesSquare, Sprout, type LucideIcon } from "lucide-react";
 import type { StaticImageData } from "next/image";
-import conversation from "@/assets/images/course-conversation.jpg";
-import grammar from "@/assets/images/course-grammar.jpg";
-import ielts from "@/assets/images/course-ielts.jpg";
-import london from "@/assets/images/course-london.jpg";
+import conversation from "@/assets/images/course-conversation.webp";
+import grammar from "@/assets/images/course-grammar.webp";
+import ielts from "@/assets/images/course-ielts.webp";
+import london from "@/assets/images/course-london.webp";
 
 export type SampleCourse = {
   slug: string;

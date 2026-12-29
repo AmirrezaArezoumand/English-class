@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/certificates/\\[code\\]/pdf": ["./src/features/learning/fonts/**"] },
   // The floating badge covered the bottom navigation while testing on a phone size.
   devIndicators: false,
+  images: { formats: ["image/webp"] },
 };
 
 export default nextConfig;

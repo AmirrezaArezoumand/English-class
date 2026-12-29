@@ -5,9 +5,9 @@ export async function Faq() {
   const questions = (await getSetting("home")).faq.filter(({ q, a }) => q && a);
   if (questions.length === 0) return null;
   return (
-    <section aria-labelledby="faq" className="container-page mt-20">
+    <section aria-labelledby="faq" className="pt-6">
       <h2 id="faq" className="section-title">پرسش‌های پرتکرار</h2>
-      <div className="mt-6 grid items-start gap-3 lg:grid-cols-2">
+      <div className="mt-6 grid items-start gap-3">
         {questions.map(({ q, a }) => (
           <details key={q} className="card group px-5 py-1">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 font-bold">

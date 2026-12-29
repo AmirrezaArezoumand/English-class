@@ -2,42 +2,258 @@
 
 :root,
 .theme-dark {
-  --bg: #1a0b2e;
-  --surface: #2a1648;
-  --text: #f8f5ff;
-  --muted: #cbbfe0;
-  --line: #4a3370;
+  --bg: #16072b;
+  --surface: #2b1152;
+  --surface-2: #1f0b3d;
+  --text: #fbf8ff;
+  --muted: #d2c3ea;
+  --line: #5a2f96;
+  --brand: #7c4dba;
+  --glow: #c79bff;
+  --haze: #7c3fd0;
   --accent: #f5b83d;
+  --highlight: #f5b83d;
+  --script: #f5b83d;
+  --orb: #5b2ea6;
+  --primary: #f5b83d;
+  --primary-light: #ffe09a;
+  --primary-dark: #e3a12a;
+  --on-primary: #23103d;
+  --icon: #f5b83d;
+  --icon-light: #ffe29c;
+  --icon-dark: #c9861a;
+  --logo: #f5b83d;
+  --ribbon: #f5b83d;
+  --ribbon-2: #a45cff;
+  --block-a: #f5b83d;
+  --block-b: #c9861a;
+  --block-c: #8d55d6;
+  --book-cover: #c9861a;
+  --book-page: #ffd97f;
+  --phones: #f5b83d;
+  --bars: #f5b83d;
+  --arrow: #ffe29c;
+  --sky-1: #1b0a38;
+  --sky-2: #4a1f86;
+  --sky-3: #b56ad6;
+  --city: #2a1150;
+  --cup: #d99a2b;
+  --cup-light: #ffe29c;
+  --cup-dark: #7d5210;
+  --cup-ring: #2b1152;
+  --book-1: #4b2390;
+  --book-2: #c9861a;
+  --eye: #c99bff;
+  --flag-badge: 0;
+  --scene-bridge: inline;
+  --scene-eye: none;
   color-scheme: dark;
+}
+:root[data-palette="royal"],
+:root[data-palette="royal"] .theme-dark {
+  --bg: #04163d;
+  --surface: #0f459f;
+  --surface-2: #082565;
+  --muted: #d0e0ff;
+  --line: #2f7fe0;
+  --brand: #3d8bff;
+  --glow: #7fd0ff;
+  --haze: #1668e8;
+  --accent: #ffd93d;
+  --highlight: #ff4d57;
+  --script: #ffffff;
+  --orb: #1668d8;
+  --primary: #d9121f;
+  --primary-light: #ee2a37;
+  --primary-dark: #b80d19;
+  --on-primary: #ffffff;
+  --logo: #ffffff;
+  --ribbon: #ff3b46;
+  --ribbon-2: #ffffff;
+  --block-a: #e8202f;
+  --block-b: #dfe8fb;
+  --block-c: #7fa8e8;
+  --book-cover: #e8202f;
+  --book-page: #ffffff;
+  --phones: #e8202f;
+  --bars: #eef4ff;
+  --arrow: #ff3b46;
+  --sky-1: #08245c;
+  --sky-2: #1c62c4;
+  --sky-3: #e79ac4;
+  --city: #122a5e;
+  --cup: #e8ecf6;
+  --cup-light: #ffffff;
+  --cup-dark: #9aa6c4;
+  --cup-ring: #d81e2c;
+  --book-1: #12398f;
+  --book-2: #c81826;
+  --eye: #d6e6ff;
+  --flag-badge: 1;
+  --scene-bridge: none;
+  --scene-eye: inline;
+}
+:root[data-palette="neon"],
+:root[data-palette="neon"] .theme-dark {
+  --bg: #04142a;
+  --surface: #0d3550;
+  --surface-2: #071f38;
+  --muted: #c3d9e6;
+  --line: #1f6f8c;
+  --brand: #2bb3a3;
+  --glow: #6ff0c8;
+  --haze: #1f9d5c;
+  --accent: #c6f432;
+  --highlight: #ff5252;
+  --script: #c6f432;
+  --orb: #3f850c;
+  --primary: #d9121f;
+  --primary-light: #ee2a37;
+  --primary-dark: #b80d19;
+  --on-primary: #ffffff;
+  --logo: #a5f22b;
+  --ribbon: #a5f22b;
+  --ribbon-2: #ff3b46;
+  --block-a: #e8202f;
+  --block-b: #55a81c;
+  --block-c: #7ac51f;
+  --book-cover: #e8202f;
+  --book-page: #ffffff;
+  --phones: #ff4238;
+  --bars: #9ce62a;
+  --arrow: #ff4238;
+  --sky-1: #06162f;
+  --sky-2: #1b3a6e;
+  --sky-3: #c0739f;
+  --city: #0c2240;
+  --cup: #17355c;
+  --cup-light: #3d6496;
+  --cup-dark: #081a33;
+  --cup-ring: #a5f22b;
+  --book-1: #10305a;
+  --book-2: #77bd1c;
+  --eye: #a5f22b;
+  --flag-badge: 0;
+  --scene-bridge: none;
+  --scene-eye: inline;
+}
+:root[data-palette="sunset"],
+:root[data-palette="sunset"] .theme-dark {
+  --bg: #120a35;
+  --surface: #3c1670;
+  --surface-2: #1c1048;
+  --muted: #d7c7f2;
+  --line: #7b3fc0;
+  --brand: #9b4dff;
+  --glow: #38e1ee;
+  --haze: #0e97a8;
+  --accent: #ffb020;
+  --highlight: #ffae1a;
+  --script: #ffb020;
+  --orb: #0b7a88;
+  --primary: #ffa914;
+  --primary-light: #ffd36b;
+  --primary-dark: #f09000;
+  --on-primary: #2a0f45;
+  --icon: #ffa914;
+  --icon-light: #ffd97a;
+  --icon-dark: #e07f00;
+  --logo: #ffa914;
+  --ribbon: #ffa914;
+  --ribbon-2: #22d3ee;
+  --block-a: #ffa914;
+  --block-b: #8b3ff0;
+  --block-c: #13b5c8;
+  --book-cover: #e07f00;
+  --book-page: #ffe0a0;
+  --phones: #ffa914;
+  --bars: #22d3ee;
+  --arrow: #ffa914;
+  --sky-1: #1a0b45;
+  --sky-2: #5b1f9e;
+  --sky-3: #e06fc0;
+  --city: #2a0f55;
+  --cup: #14a9bd;
+  --cup-light: #6ff0f5;
+  --cup-dark: #075a70;
+  --cup-ring: #ffa914;
+  --book-1: #5a1f9e;
+  --book-2: #14a9bd;
+  --eye: #5fe6f5;
+  --flag-badge: 0;
+  --scene-bridge: none;
+  --scene-eye: inline;
 }
 :root[data-theme="light"] {
   --bg: #f8f5fc;
   --surface: #ffffff;
+  --surface-2: #f1eaff;
   --text: #23103d;
   --muted: #5b4a75;
   --line: #ddd2ee;
   --accent: #6b3fa8;
+  --logo: #6b3fa8;
   color-scheme: light;
+}
+:root[data-theme="light"][data-palette="royal"] {
+  --bg: #f3f7ff;
+  --surface-2: #e5eeff;
+  --text: #0a1f4d;
+  --muted: #3f5480;
+  --line: #c6d8fa;
+  --accent: #0b4fc4;
+  --logo: #0b4fc4;
+  --bars: #0b4fc4;
+  --block-b: #2f6fd6;
+  --book-page: #cfe0ff;
+}
+:root[data-theme="light"][data-palette="neon"] {
+  --bg: #f3faf6;
+  --surface-2: #e2f4ea;
+  --text: #06243a;
+  --muted: #3c5a68;
+  --line: #c2e2d3;
+  --accent: #2f6b0a;
+  --logo: #2f6b0a;
+  --bars: #4f9a12;
+  --book-page: #d5efd9;
+}
+:root[data-theme="light"][data-palette="sunset"] {
+  --bg: #faf6fd;
+  --surface-2: #f3e9fc;
+  --text: #24104a;
+  --muted: #5d4a78;
+  --line: #e0cff3;
+  --accent: #8a4b00;
+  --logo: #a35a00;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-brand: #7c4dba;
-  --color-gold: #f5b83d;
-  --color-ink: #23103d;
+  --color-highlight: var(--highlight);
+  --color-script: var(--script);
+  --color-orb: var(--orb);
+  --color-brand: var(--brand);
+  /* "gold" is the primary colour of the chosen theme; "ink" is what sits on it. */
+  --color-gold: var(--primary);
+  --color-ink: var(--on-primary);
+  --font-script: "Caveat", cursive;
   --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
 }
 
-.page-fill { fill: #1a0b2e; }
-:root[data-theme="light"] .page-fill { fill: #f8f5fc; }
+.page-fill { fill: var(--bg); }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 32rem at 100% 0%, color-mix(in srgb, var(--haze) 28%, transparent), transparent 70%),
+    radial-gradient(50rem 30rem at 0% 55%, color-mix(in srgb, var(--haze) 18%, transparent), transparent 70%);
   color: var(--text);
 }
 :focus-visible {
@@ -45,15 +261,38 @@ body {
   outline-offset: 3px;
 }
 
+@utility nav-active {
+  color: var(--on-primary);
+  background: linear-gradient(180deg, var(--primary-light), var(--primary) 55%, var(--primary-dark));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* The reference's lit panel: a soft diagonal gradient with a glowing edge. A utility, so lg:panel works. */
+@utility panel {
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--glow) 45%, var(--line));
+  background: linear-gradient(150deg, var(--surface) 0%, var(--surface-2) 60%, var(--surface) 100%);
+  box-shadow: inset 0 0 14px color-mix(in srgb, var(--glow) 18%, transparent), 0 0 18px color-mix(in srgb, var(--glow) 32%, transparent), 0 10px 30px rgb(0 0 20 / 0.3);
+}
+
 @layer components {
   .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 font-bold transition-colors; }
-  .btn-primary { @apply bg-gold text-ink hover:bg-[#ffca5c]; }
+  .btn-primary {
+    @apply text-ink;
+    background: linear-gradient(180deg, var(--primary-light) 0%, var(--primary) 55%, var(--primary-dark) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+  .btn-primary:hover { filter: brightness(1.07); }
   .btn-secondary { @apply border border-accent text-text hover:bg-surface; }
   .glass { @apply rounded-3xl border border-line backdrop-blur-md; background: color-mix(in srgb, var(--surface) 72%, transparent); }
-  .card { @apply rounded-3xl border border-line bg-surface shadow-lg shadow-black/10; }
+  .card {
+    @apply rounded-2xl border border-line;
+    background: linear-gradient(150deg, var(--surface) 0%, var(--surface-2) 70%, var(--surface) 100%);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--glow) 25%, transparent), 0 10px 30px rgb(10 0 30 / 0.22);
+  }
   .section-title { @apply flex items-center gap-3 text-xl font-extrabold sm:text-3xl; }
-  .section-title::before { content: ""; @apply h-1.5 w-8 shrink-0 rounded-full bg-gold; }
+  .section-title::before { content: ""; @apply h-7 w-1.5 shrink-0 rounded-full; background: linear-gradient(var(--primary-light), var(--primary-dark)); }
   .icon-tile { @apply grid size-12 shrink-0 place-items-center rounded-2xl border border-line bg-brand/20 text-accent; }
   .label { @apply grid gap-1 text-sm font-bold; }
   .field { @apply min-h-12 w-full rounded-2xl border border-line bg-bg px-4 font-normal; }

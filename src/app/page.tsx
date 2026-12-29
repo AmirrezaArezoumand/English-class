@@ -1,23 +1,15 @@
-import { CallToAction } from "@/components/home/call-to-action";
-import { Faq } from "@/components/home/faq";
+import { CourseTracks } from "@/components/home/course-tracks";
+import { Features } from "@/components/home/features";
 import { Hero } from "@/components/home/hero";
-import { LearningPath } from "@/components/home/learning-path";
-import { PopularCourses } from "@/components/home/popular-courses";
-import { QuickAccess } from "@/components/home/quick-access";
-import { SkillTiles } from "@/components/home/skill-tiles";
-import { Stats } from "@/components/home/stats";
+import { Journey } from "@/components/home/journey";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <SkillTiles />
-      <Stats />
-      <PopularCourses />
-      <QuickAccess />
-      <LearningPath />
-      <CallToAction />
-      <Faq />
+      <CourseTracks />
+      <Features />
+      <Journey />
     </>
   );
 }

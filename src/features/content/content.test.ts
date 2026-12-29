@@ -7,8 +7,8 @@ import { readSetting, SETTINGS, visibleStats } from "./settings.ts";
 import { parseText } from "./text.ts";
 
 test("completes stored settings from the defaults and ignores broken ones", () => {
-  assert.equal(readSetting("home", { badge: "new" }).badge, "new");
-  assert.equal(readSetting("home", { badge: "new" }).subtitle, SETTINGS.home.fallback.subtitle);
+  assert.equal(readSetting("home", { subtitle: "new" }).subtitle, "new");
+  assert.equal(readSetting("home", { subtitle: "new" }).titleLine1, SETTINGS.home.fallback.titleLine1);
   assert.deepEqual(readSetting("home", { faq: "broken" }), SETTINGS.home.fallback);
   assert.deepEqual(readSetting("about", null), SETTINGS.about.fallback);
 });

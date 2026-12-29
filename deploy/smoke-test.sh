@@ -32,7 +32,7 @@ compose up -d --build --wait --wait-timeout 180 db app proxy
 status() { curl -ks -o /dev/null -w '%{http_code}' "https://localhost$1"; }
 for _ in $(seq 30); do [ "$(status /api/health)" = 200 ] && break; sleep 2; done
 
-for path in / /courses /classes /placement /blog /resources /about /contact /login /verify /robots.txt /sitemap.xml /manifest.webmanifest /api/health; do
+for path in / /courses /classes /placement /blog /resources /about /contact /login /settings /verify /robots.txt /sitemap.xml /manifest.webmanifest /api/health; do
   code=$(status "$path")
   echo "$code $path"
   [ "$code" = 200 ]

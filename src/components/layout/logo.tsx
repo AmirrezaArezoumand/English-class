@@ -1,17 +1,17 @@
-import { BookOpen, Sparkle } from "lucide-react";
 import Link from "next/link";
+import { GoldIcon } from "@/components/ui/gold-icon";
 import { site } from "@/config/site";
 
 export function Logo() {
+  const [first, ...rest] = site.name.split(" ");
   return (
-    <Link href="/" className="flex items-center gap-3" dir="ltr">
-      <span className="relative pt-2 text-gold">
-        <Sparkle aria-hidden className="absolute -top-0.5 left-1/2 size-3 -translate-x-1/2 fill-current" />
-        <BookOpen aria-hidden className="size-9" strokeWidth={1.75} />
-      </span>
+    <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+      <GoldIcon name="book" className="size-9 fill-(--logo) sm:size-11" />
       <span className="leading-tight">
-        <span className="block text-base font-extrabold sm:text-lg">{site.name}</span>
-        <span className="block text-xs text-muted">{site.tagline}</span>
+        <span dir="ltr" className="block whitespace-nowrap text-sm font-black min-[390px]:text-base sm:text-lg">
+          {first} <span className="text-accent">{rest.join(" ")}</span>
+        </span>
+        <span className="block text-[0.65rem] text-muted sm:text-xs">{site.tagline}</span>
       </span>
     </Link>
   );

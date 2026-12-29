@@ -16,11 +16,11 @@ A Persian-first (RTL) platform for teaching English
 
 <img src="docs/screenshots/home-desktop.jpg" alt="صفحه‌ی اصلی در دسکتاپ" width="100%">
 
-<img src="docs/screenshots/home-mobile.jpg" alt="صفحه‌ی اصلی در موبایل، حالت تیره" width="30%">&nbsp;
-<img src="docs/screenshots/home-mobile-light.jpg" alt="صفحه‌ی اصلی در موبایل، حالت روشن" width="30%">&nbsp;
+<img src="docs/screenshots/home-mobile.jpg" alt="صفحه‌ی اصلی در موبایل، تم بنفش" width="30%">&nbsp;
+<img src="docs/screenshots/home-mobile-light.jpg" alt="صفحه‌ی اصلی در موبایل، تم آبی در حالت روشن" width="30%">&nbsp;
 <img src="docs/screenshots/course-mobile.jpg" alt="صفحه‌ی دوره در موبایل" width="30%">
 
-<sub>عکس‌ها با داده‌ی نمونه گرفته شده‌اند و تصویر مدرس موقتی است.</sub>
+<sub>عکس‌ها با داده‌ی نمونه گرفته شده‌اند و تصویرسازی صفحه‌ی اصلی با SVG است و عکسی دانلود نمی‌شود.</sub>
 
 </div>
 
@@ -41,7 +41,7 @@ A Persian-first (RTL) platform for teaching English
 
 - ورود بدون رمز، با کد پیامکی
 - تاریخ شمسی، ساعت تهران و اعداد فارسی
-- حالت تیره و روشن، طراحی موبایل‌محور با نوار پایین
+- چهار تم رنگی که کاربر خودش انتخاب می‌کند (تصویرسازی هر تم با رنگ خودش)، حالت تیره و روشن، طراحی موبایل‌محور با نوار پایین
 
 <div align="center">
 <img src="docs/screenshots/admin.jpg" alt="پنل مدیریت" width="80%">
